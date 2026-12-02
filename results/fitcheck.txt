@@ -1,0 +1,30 @@
+
+=== 1. Best-fit chi2, LCDM: real data 1484.3; 200 null mocks 1673.7 +- 57.9 (lowest 1528.5): real data -3.3 sd
+  by likelihood: bao.desi_dr2 14.6, sn.pantheonplusshoes 1466.8, bbn 3.0
+
+=== 2. Real SN chi2 at the LCDM best fit, by subset
+  subset                   n     chi2      gap  error scale
+  calibrators             77     68.9    -0.6sd        0.946
+  Hubble flow, all      1580   1388.5    -3.4sd        0.937
+    z 0-0.05             524    464.3    -1.8sd        0.941
+    z 0.05-0.1            96     81.1    -1.1sd        0.919
+    z 0.1-0.2            207    214.8    +0.4sd        1.019
+    z 0.2-0.4            445    388.7    -1.9sd        0.935
+    z 0.4-0.7            233    172.2    -2.8sd        0.860
+    z 0.7-3               75     53.3    -1.8sd        0.843
+  all                   1657   1466.8    -3.3sd        0.941
+
+=== 3. Effect on the tools (linear model around w = -1)
+  sigma_w of the linear model: 0.0313
+  SN errors scaled by the all-SN value: delta chi2 under noise = 0.918 x chi2_1
+    AIC > 0            cut 2.00: false alarms 14.0% (published errors 15.7%), found at 2 sigma  73% (published errors  72%)
+    BIC > 0, N = BAO   cut 2.56: false alarms  9.5% (published errors 10.9%), found at 2 sigma  66% (published errors  66%)
+    delta chi2 > 3.84  cut 3.84: false alarms  4.1% (published errors  5.0%), found at 2 sigma  52% (published errors  52%)
+    ln B < 0           cut 7.08: false alarms  0.5% (published errors  0.8%), found at 2 sigma  25% (published errors  25%)
+    BIC > 0, N = all   cut 7.42: false alarms  0.4% (published errors  0.6%), found at 2 sigma  22% (published errors  23%)
+  SN errors scaled per subset: delta chi2 under noise = 0.898 x chi2_1
+    AIC > 0            cut 2.00: false alarms 13.6% (published errors 15.7%), found at 2 sigma  73% (published errors  72%)
+    BIC > 0, N = BAO   cut 2.56: false alarms  9.1% (published errors 10.9%), found at 2 sigma  66% (published errors  66%)
+    delta chi2 > 3.84  cut 3.84: false alarms  3.9% (published errors  5.0%), found at 2 sigma  52% (published errors  52%)
+    ln B < 0           cut 7.08: false alarms  0.5% (published errors  0.8%), found at 2 sigma  24% (published errors  25%)
+    BIC > 0, N = all   cut 7.42: false alarms  0.4% (published errors  0.6%), found at 2 sigma  22% (published errors  23%)

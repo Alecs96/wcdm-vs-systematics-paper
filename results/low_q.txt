@@ -1,0 +1,12 @@
+=== 1. wCDM, each dataset alone (chain means +- errors)
+  DESI + BBN  Omega_m = 0.297 +- 0.009   w = -0.924 +- 0.079   correlation -0.09
+  Pantheon+   Omega_m = 0.284 +- 0.069   w = -0.905 +- 0.146   correlation -0.94
+  difference: Omega_m +0.013, w -0.019; Gaussian Q = 0.042 (chance of one this small, chi2_2: 2.1%)
+
+=== 2. Supernova covariance changed; real data refitted (DESI alone unchanged)
+  variant                        w  chi2_SN  dchi2  Q_LCDM  Q_wCDM  P(Q_wCDM this small)
+  published covariance      -0.912   1402.5   4.66    2.97   0.017                  0.9%
+  errors 6% smaller         -0.913   1587.2   5.02    3.28   0.020                  1.0%
+  errors 10% larger         -0.913   1159.1   4.16    2.55   0.015                  0.7%
+  step z = 0.1, 0.02 mag    -0.919   1402.4   2.80    1.40   0.014                  0.7%
+  step z = 0.1, 0.05 mag    -0.921   1402.4   2.36    1.06   0.028                  1.4%

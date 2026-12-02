@@ -1,0 +1,87 @@
+# LCDM fitted to DESI DR2 BAO + Union3 supernovae (no SH0ES)
+# + a BBN measurement of omega_b.
+# Identical to lcdm.yaml except for the supernova likelihood: sn.union3, with
+# its magnitude offset free (marginalised), as in lcdm_noSH0ES.yaml. Used
+# to see whether the tools' verdicts depend on the supernova sample.
+# The reference model: wcdm_union3.yaml is this file plus one parameter.
+#
+# Differences from the reference setup we started from, all deliberate:
+#   - logA and n_s are FIXED. BAO+SN cannot see them (verified in a preliminary test:
+#     dchi2 = 0.000 across their whole priors). Sampling them would add two
+#     dead directions, break CLiENT, and inflate k in AIC/BIC for nothing.
+#   - no sigma8 / S8 and no HMcode. BAO+SN only need the background and
+#     r_drag, so CLASS skips the matter power spectrum. Much faster per call;
+#     the chi2 is unchanged (checked against that setup).
+# Cosmological settings (neutrinos, BBN, priors) are kept identical to that setup.
+#
+# The Pantheon+ absolute magnitude M is marginalised analytically inside the
+# likelihood, so it never appears as a parameter. Keep that in mind when
+# counting k for AIC/BIC.
+
+theory:
+  classy:
+    extra_args:
+      N_ncdm: 1
+      N_ur: 2.046
+      sBBN file: sBBN_2017.dat
+
+likelihood:
+  bao.desi_dr2: null
+  sn.union3: null
+  # Big Bang nucleosynthesis measurement of omega_b, as a Gaussian likelihood
+  # term (Schoeneberg 2024, the value DESI uses). A likelihood, not a prior, so
+  # that the minimiser and every statistical tool see it the same way. Without
+  # it, omega_b runs to ~0.029 to absorb the SH0ES-DESI H0 tension.
+  # It reads omega_b_bbn, a copy of omega_b (see params): if it asked for
+  # omega_b directly, cobaya would stop passing omega_b to CLASS, and CLASS
+  # would silently use its own default value.
+  bbn: 'lambda omega_b_bbn: -0.5 * ((omega_b_bbn - 0.02218) / 0.00055)**2'
+
+params:
+  # fixed: not constrained by BAO+SN
+  logA:
+    value: 3.05
+    drop: true
+  A_s:
+    value: 'lambda logA: 1e-10*np.exp(logA)'
+  n_s: 0.965
+  tau_reio: 0.06
+  m_ncdm: 0.06
+
+  # sampled
+  H0:
+    prior: {min: 40, max: 100}
+    ref: {dist: norm, loc: 70, scale: 1}
+    proposal: 1
+    latex: H_0
+  omega_b:
+    prior: {min: 0.005, max: 0.1}
+    ref: {dist: norm, loc: 0.0224, scale: 0.0005}
+    proposal: 0.0005
+    latex: \Omega_\mathrm{b} h^2
+  omega_b_bbn:          # copy of omega_b for the bbn likelihood (see above)
+    value: 'lambda omega_b: omega_b'
+  omega_cdm:
+    prior: {min: 0.001, max: 0.99}
+    ref: {dist: norm, loc: 0.12, scale: 0.002}
+    proposal: 0.002
+    latex: \Omega_\mathrm{c} h^2
+
+  # derived
+  Omega_m:
+    derived: true
+    latex: \Omega_\mathrm{m}
+  rs_drag:
+    derived: true
+    latex: r_\mathrm{drag}
+  rs_d_h:
+    derived: true
+    latex: r_\mathrm{drag} h
+
+sampler:
+  mcmc:
+    covmat: auto
+    drag: false
+    proposal_scale: 1.9
+    Rminus1_stop: 0.01
+    Rminus1_cl_stop: 0.2

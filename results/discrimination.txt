@@ -1,0 +1,52 @@
+mocks with every fit: {'nosh-w-1.00': 200, 'nosh-w-0.91': 200, 'nosh-step': 200, 'nosh-z2': 200, 'nosh-linear': 200, 'nosh-step04': 200}
+
+=== 1. Fit health
+  nosh-w-1.00  fits where < 2 starts reached the minimum:   0/200; lowest Q: LCDM +0.000, wCDM +0.023; failed starts 5
+  nosh-w-0.91  fits where < 2 starts reached the minimum:   0/200; lowest Q: LCDM +0.009, wCDM +0.005; failed starts 2
+  nosh-step    fits where < 2 starts reached the minimum:   0/200; lowest Q: LCDM +0.002, wCDM +0.147; failed starts 5
+  nosh-z2      fits where < 2 starts reached the minimum:   0/200; lowest Q: LCDM +0.974, wCDM +4.248; failed starts 6
+  nosh-linear  fits where < 2 starts reached the minimum:   0/200; lowest Q: LCDM +0.005, wCDM +0.105; failed starts 5
+  nosh-step04  fits where < 2 starts reached the minimum:   0/200; lowest Q: LCDM +0.061, wCDM +0.131; failed starts 5
+  omega_b free vs fixed in supernova-only fits (100 fits): chi2 difference max |0.0000|, mean -0.0000
+
+=== 2. Calibration: mean of each statistic (linear-model prediction: noise + lambda)
+  set             n         mean w      mean dchi2     mean Q_LCDM     mean Q_wCDM
+  nosh-w-1.00   200 -1.001 (-1.000)    0.97 ( 1.00)    0.97 ( 1.00)    2.23 ( 2.00)
+  nosh-w-0.91   200 -0.907 (-0.910)    6.20 ( 5.72)    4.56 ( 4.26)    1.93 ( 2.00)
+  nosh-step     200 -0.913 (-0.910)    5.49 ( 5.71)    4.61 ( 4.75)    5.12 ( 5.02)
+  nosh-z2       200 -0.908 (-0.910)    5.59 ( 5.72)   14.15 (15.35)   20.31 (23.72)
+  nosh-linear   200 -0.910 (-0.910)    5.56 ( 5.72)    8.35 ( 8.78)    5.21 ( 5.33)
+  nosh-step04   200 -0.910 (-0.910)    5.57 ( 5.72)    9.34 ( 9.86)    7.69 ( 7.31)
+  null false-alarm rates: Q_LCDM p < 0.05   5.0% [2-9], Q_wCDM p < 0.05   6.5% [4-11], dchi2 > 3.84   5.0% [2-9]
+
+=== 3. Is it a real w or a supernova offset? Reference: nosh-w-0.91 (threshold: 5% of real-w mocks above it)
+  score      threshold       step at z = 0.1 flagged             z^2 drift flagged           linear in z flagged       step at z = 0.4 flagged            AUC step              AUC z2          AUC linear          AUC step04
+  Q_wCDM          5.34                 37.5% [25-50]                98.5% [95-100]                 37.5% [23-50]                 59.0% [44-68]    0.78 [0.73-0.82]    1.00 [0.99-1.00]    0.76 [0.71-0.81]    0.85 [0.82-0.89]
+  dchi2 SN        5.01                 41.0% [31-53]                 82.0% [71-92]                    3.5% [1-8]                 21.0% [12-32]    0.81 [0.77-0.85]    0.97 [0.95-0.98]    0.49 [0.44-0.54]    0.63 [0.57-0.68]
+  delta chi2     15.27                    5.0% [1-9]                   5.0% [2-10]                   5.0% [2-10]                   5.0% [2-10]    0.46 [0.41-0.51]    0.46 [0.40-0.52]    0.46 [0.40-0.51]    0.46 [0.40-0.52]
+  Q_LCDM         12.54                   5.0% [2-10]                 53.0% [46-67]                 20.5% [14-30]                 25.5% [19-35]    0.51 [0.45-0.56]    0.89 [0.86-0.92]    0.72 [0.67-0.77]    0.76 [0.72-0.81]
+  Q_wCDM minus dchi2 SN, flagged rate (paired bootstrap): step at z = 0.1 -3.5 pts [-18 to +10], z^2 drift +16.5 pts [+7 to +27], linear in z +34.0 pts [+20 to +44], step at z = 0.4 +38.0 pts [+22 to +49]
+  cross-check of the matched threshold 5.34 on the LCDM mocks without offset (the noise the offsets are built on):  10.5% [7-16]; chi2_2 predicts 6.9%
+  fixed cut Q_wCDM > 5.99: real w   4.5% [2-8], step at z = 0.1  34.0% [27-41], z^2 drift  98.5% [96-100], linear in z  32.5% [26-39], step at z = 0.4  54.0% [47-61]
+  only mocks with dchi2 > 3.84 (n: real w = -0.91 122, step at z = 0.1 119, z^2 drift 119, linear in z 119, step at z = 0.4 119)
+    fixed cut 5.99: real w = -0.91   5.7% [2-11], step at z = 0.1  36.1% [28-45], z^2 drift  99.2% [95-100], linear in z  26.1% [18-35], step at z = 0.4  42.9% [34-52]
+    threshold recalibrated on this subset (6.11; real w above it 5.7%): step at z = 0.1  35.3% [22-55], z^2 drift  99.2% [92-100], linear in z  23.5% [15-44], step at z = 0.4  42.0% [30-61]
+  linear-model prediction for the fixed cut: real w = -0.91 5%, step at z = 0.1 32%, z^2 drift 99%, linear in z 35%, step at z = 0.4 53%
+
+=== 4. Real data (Pantheon+ without SH0ES, same minimiser): w = -0.912, delta chi2 = 4.66, Q_LCDM = 2.97, Q_wCDM = 0.02
+  nosh-w-1.00  mocks with Q_wCDM <= real: 0/200 (< 1.8%)
+  nosh-w-0.91  mocks with Q_wCDM <= real:   0.5% [0-3]
+  nosh-step    mocks with Q_wCDM <= real: 0/200 (< 1.8%)
+  nosh-z2      mocks with Q_wCDM <= real: 0/200 (< 1.8%)
+  nosh-linear  mocks with Q_wCDM <= real: 0/200 (< 1.8%)
+  nosh-step04  mocks with Q_wCDM <= real: 0/200 (< 1.8%)
+
+=== 5. Chain audit: DIC - (dchi2 - 2) and ln B - (cut - dchi2)/2 (0 if they are cuts on dchi2)
+  nosh-w-1.00  10 mocks: DIC +0.09 +- 0.17; ln B -0.06 +- 0.10 (0 infinite); ln B cut 6.37-6.60; verdicts differing from the cut: DIC 0, ln B 0; largest |ln B residual| 0.25
+  nosh-w-0.91  10 mocks: DIC -0.04 +- 0.15; ln B +0.07 +- 0.10 (0 infinite); ln B cut 6.47-6.58; verdicts differing from the cut: DIC 0, ln B 0; largest |ln B residual| 0.25
+  nosh-step    10 mocks: DIC +0.07 +- 0.25; ln B +0.03 +- 0.05 (0 infinite); ln B cut 6.39-6.63; verdicts differing from the cut: DIC 0, ln B 0; largest |ln B residual| 0.12
+  nosh-z2      10 mocks: DIC +0.05 +- 0.26; ln B -0.09 +- 0.59 (0 infinite); ln B cut 6.31-6.54; verdicts differing from the cut: DIC 1, ln B 0; largest |ln B residual| 1.74
+    mock 3: dchi2 2.19, delta DIC -0.06, ln B +2.26, (w_mean + 1) / sigma_w +1.4, residuals DIC -0.25, ln B +0.12
+    mock 4: dchi2 16.75, delta DIC +14.73, ln B -6.86, (w_mean + 1) / sigma_w +4.1, residuals DIC -0.02, ln B -1.74
+  nosh-linear  no mocks with chains yet
+  nosh-step04  no mocks with chains yet

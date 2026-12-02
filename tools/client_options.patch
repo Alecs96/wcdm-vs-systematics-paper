@@ -1,0 +1,105 @@
+diff --git a/client.py b/client.py
+index 78456fe..8eb1a81 100644
+--- a/client.py
++++ b/client.py
+@@ -176,11 +176,21 @@ def prepare_training_data(x_all, y_all, x_scaler, y_scaler):
+     return x_scaled[shuffle_indices], y_scaled[shuffle_indices]
+ 
+ 
++def floor_targets(cfg, y_all):
++    # far tail (y is a log-likelihood): clip to a floor so the fit concentrates on the peak
++    if cfg.target_floor_dchi2 is None:
++        return y_all
++    y_floor = y_all.max() - 0.5 * cfg.target_floor_dchi2
++    print_master(f"Clipping {np.sum(y_all < y_floor)}/{len(y_all)} training targets to the floor {y_floor:.2f}")
++    return np.maximum(y_all, y_floor)
++
++
+ def train_iteration_model(cfg, likelihood, x_all, y_all, iteration, build_model_func, train_model_func):
+     if not is_master():
+         return None, None, None
+     
+     x_scaler, y_scaler = make_scalers(cfg)
++    y_all = floor_targets(cfg, y_all)
+     x_scaled, y_scaled = prepare_training_data(x_all, y_all, x_scaler, y_scaler)
+     save_scalers(cfg, x_scaler, y_scaler, iteration)
+     
+@@ -330,7 +340,7 @@ def main():
+             if is_master():
+                 x_scaler, y_scaler = make_scalers(cfg)
+                 x_scaler.fit(x_all)
+-                y_scaler.fit(y_all.reshape(-1, 1))
++                y_scaler.fit(floor_targets(cfg, y_all).reshape(-1, 1))
+                 save_scalers(cfg, x_scaler, y_scaler, iteration)
+         
+         barrier()
+diff --git a/config/config_loader.py b/config/config_loader.py
+index 549eda9..93f77e7 100644
+--- a/config/config_loader.py
++++ b/config/config_loader.py
+@@ -68,6 +68,7 @@ def create_base_namespace(config):
+         k_NN=int(data['iterative']['k_NN']),
+         temperature_training=float(data['iterative']['temperature']),
+         update_freq=int(data['iterative']['update_freq']),
++        keep_rejected=int(data['iterative'].get('keep_rejected', 0)),
+ 
+         n_layers=int(model['n_layers']),
+         n_neurons=int(model['n_neurons']),
+@@ -80,6 +81,8 @@ def create_base_namespace(config):
+         batch_size=int(training['batch_size']),
+         val_split=float(training['val_split']),
+         patience=int(training['patience']),
++        target_floor_dchi2=(float(training['target_floor_dchi2'])
++                            if training.get('target_floor_dchi2') is not None else None),
+ 
+         temperature=float(sampling['temperature']),
+         sampling_method=str(sampling['method']),
+diff --git a/sampling/resampler.py b/sampling/resampler.py
+index 6564b20..841277a 100644
+--- a/sampling/resampler.py
++++ b/sampling/resampler.py
+@@ -184,6 +184,7 @@ def generate_resamples(cfg, samples, loglkls, true_likelihood, x_all, y_all, x_s
+             
+             all_accepted_X = []
+             all_accepted_y = []
++            rejected_X, rejected_y, rejected_gap = [], [], []
+ 
+             inv_T_T = 0.0 if not np.isfinite(T_T) else (1.0 / T_T)
+             N_cur = x_all.shape[0]
+@@ -273,6 +274,12 @@ def generate_resamples(cfg, samples, loglkls, true_likelihood, x_all, y_all, x_s
+                 
+                 true_pass_mask = log_val_true_batch < log_target
+                 n_rejected_true += np.sum(~true_pass_mask)
++
++                if cfg.keep_rejected > 0:
++                    computable = ~true_pass_mask & (y_true_batch > -1e20)
++                    rejected_X.extend(X_emul_pass[computable])
++                    rejected_y.extend(y_true_batch[computable])
++                    rejected_gap.extend(L_batch_emul[emul_pass_mask][computable] - y_true_batch[computable])
+                 
+                 if np.any(true_pass_mask):
+                     X_accepted_batch = X_emul_pass[true_pass_mask]
+@@ -358,6 +365,23 @@ def generate_resamples(cfg, samples, loglkls, true_likelihood, x_all, y_all, x_s
+             else:
+                 print(f"   Successfully accepted {n_accepted} new training points")
+ 
++            if rejected_gap:
++                # the rejected points where the emulator overestimated most:
++                # without them a false peak is never corrected. Chains repeat
++                # positions, so skip points already kept or in the training set
++                seen = {tuple(x) for x in x_all} | {tuple(x) for x in all_accepted_X}
++                worst = []
++                for i in np.argsort(rejected_gap)[::-1]:
++                    if tuple(rejected_X[i]) not in seen:
++                        seen.add(tuple(rejected_X[i]))
++                        worst.append(i)
++                    if len(worst) == cfg.keep_rejected:
++                        break
++                all_accepted_X.extend(rejected_X[i] for i in worst)
++                all_accepted_y.extend(rejected_y[i] for i in worst)
++                print(f"   Kept {len(worst)} rejected candidates, emulator overestimate "
++                      f"{rejected_gap[worst[-1]]:.2f} to {rejected_gap[worst[0]]:.2f}")
++
+             if accepted_X:
+                 x_all = np.vstack([x_all, np.array(accepted_X, dtype=float)])
+                 y_all_cur = np.concatenate([y_all_cur, np.array(accepted_y, dtype=float)])

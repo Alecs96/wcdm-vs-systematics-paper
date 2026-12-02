@@ -1,0 +1,24 @@
+
+DESI (BAO + BBN) against each supernova sample, LCDM
+                                       log_S                     d             statistic                     p          p, d rounded        best-fit check          p (best fit)               d fixed p (best fit, d fixed)
+Pantheon+ with SH0ES                  -9.968                 2.017                 21.95             1.754e-05              1.71e-05                 21.99             1.722e-05                     2             1.679e-05
+Pantheon+                            -0.9228                 1.072                 2.918               0.09646                0.0876                 2.974               0.09324                     1               0.08463
+Union3                                -1.847                0.6382                 4.333               0.01946               0.03738                 4.607               0.01644                     1               0.03185
+DES-Y5                                -3.916                0.7034                 8.535              0.001913              0.003483                 8.656              0.001788                     1               0.00326
+DES-Dovekie                           -1.317                0.9141                 3.548               0.05241               0.05962                 3.617               0.05025                     1               0.05719
+
+DESI (BAO + BBN) against each supernova sample, WCDM
+                                       log_S                     d             statistic                     p          p, d rounded        best-fit check          p (best fit)               d fixed p (best fit, d fixed)
+Pantheon+ with SH0ES                  -9.462                 3.445                 22.37             9.257e-05             5.466e-05                  22.1             0.0001053                     3             6.232e-05
+Pantheon+                             0.9753                 1.821               -0.1294                     1                     1               0.01731                0.9864                     2                0.9914
+Union3                                0.4556                 1.514                 0.603                0.6137                0.7397                0.9721                0.4845                     2                 0.615
+DES-Y5                                0.6679                 1.575                0.2393                0.8079                0.8872                0.5267                0.6635                     2                0.7685
+DES-Dovekie                           0.8634                 1.811               0.08365                0.9425                 0.959                0.2769                0.8376                     2                0.8707
+
+Where the wCDM preference comes from (delta chi2, LCDM - wCDM)
+                          delta chi2 (joint)  disagreement removed            DESI alone              SN alone
+Pantheon+ with SH0ES                   1.465               -0.1055                 1.245                 0.326
+Pantheon+                              4.659                 2.956                 1.249                0.4537
+Union3                                  6.72                 3.635                 1.249                 1.837
+DES-Y5                                 10.95                 8.129                 1.249                 1.569
+DES-Dovekie                            5.834                  3.34                 1.249                 1.245

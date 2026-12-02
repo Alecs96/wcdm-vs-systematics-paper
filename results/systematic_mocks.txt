@@ -1,0 +1,34 @@
+
+=== w-1.00: 100 mocks (measured [95% range]   linear-model prediction)
+  best-fit w        mean -1.003 +- 0.003   predicted -1.000
+  delta chi2        mean 0.97   predicted 1.00
+  AIC/DIC            14% [ 8- 22]    16% (dchi2-cut surrogate)
+  BIC, BAO            7% [ 3- 14]    11%
+  dchi2 test          5% [ 2- 11]     5%
+  ln B                1% [ 0-  5]     1% (dchi2-cut surrogate)
+  BIC, all            1% [ 0-  5]     1%
+  tension statistic mean 1.99   predicted 2.00
+  tension flagged     5% [ 2- 11]     5%
+  with chains (1 mocks): DIC - (dchi2 - 2) +0.26 +- nan; ln B - (cut - dchi2)/2 -0.10 +- nan
+
+=== sys-step: 100 mocks (measured [95% range]   linear-model prediction)
+  best-fit w        mean -0.956 +- 0.003   predicted -0.951
+  delta chi2        mean 2.96   predicted 3.41
+  AIC/DIC            46% [36- 56]    56% (dchi2-cut surrogate)
+  BIC, BAO           40% [30- 50]    48%
+  dchi2 test         32% [23- 42]    34%
+  ln B               11% [ 6- 19]    13% (dchi2-cut surrogate)
+  BIC, all            9% [ 4- 16]    12%
+  tension statistic mean 7.05   predicted 6.73
+  tension flagged    45% [35- 55]    48%
+
+=== sys-sh0es: 100 mocks (measured [95% range]   linear-model prediction)
+  best-fit w        mean -1.089 +- 0.003   predicted -1.088
+  delta chi2        mean 8.85   predicted 8.84
+  AIC/DIC            92% [85- 96]    92% (dchi2-cut surrogate)
+  BIC, BAO           89% [81- 94]    88%
+  dchi2 test         81% [72- 88]    80%
+  ln B               61% [51- 71]    56% (dchi2-cut surrogate)
+  BIC, all           58% [48- 68]    53%
+  tension statistic mean 21.02   predicted 19.69
+  tension flagged   100% [96-100]    97%

@@ -1,0 +1,327 @@
+\documentclass[5p,number]{elsarticle}
+\biboptions{sort&compress}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,graphicx,xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\graphicspath{{figures/}}
+\setlength{\emergencystretch}{1.5em} %
+
+\newcommand{\dchi}{\Delta\chi^2}
+\newcommand{\LCDM}{\Lambda\mathrm{CDM}}
+\newcommand{\wCDM}{w\mathrm{CDM}}
+\newcommand{\Om}{\Omega_\mathrm{m}}
+\newcommand{\QL}{Q_{\LCDM}}
+\newcommand{\QW}{Q_{\wCDM}}
+\newcommand{\note}[1]{\textcolor{red}{[#1]}}
+\newcommand{\rred}[1]{\textcolor{red}{#1}}
+
+\newcommand{\jls}[1]{{\bf\textcolor{green}{[Jackson: #1]}}}
+\newcommand{\as}[1]{{\bf\textcolor{blue}{[Alessandro: #1]}}}
+
+\journal{Physics Letters B}
+
+\setlength{\parskip}{3pt plus 1pt}
+
+\begin{document}
+\begin{frontmatter}
+
+\title{Can we distinguish a genuine \texorpdfstring{$w\neq-1$}{w ≠ −1} from supernova systematics? A mock-calibrated test of model comparison and dataset tension with DESI DR2}
+
+\author[a,b]{Alessandro Santoni}
+\author[a,b]{Jackson Levi Said}
+\affiliation[a]{organization={Institute of Space Sciences and Astronomy, University of Malta},
+            city={Msida}, postcode={MSD 2080}, country={Malta}}
+\affiliation[b]{organization={Department of Physics, University of Malta},
+            city={Msida}, postcode={MSD 2080}, country={Malta}}
+
+\begin{abstract}
+A preference for extending $\LCDM$ can come from new physics or from a systematic error in one dataset; analysed in $\LCDM$, both appear as a disagreement between datasets. Can standard tests tell the two apart? We answer this question with mocks of known origin, for $\LCDM$ against $\wCDM$ with DESI DR2 BAO, BBN and Type Ia supernovae. Without SH0ES, a supernova magnitude step of about 0.04 mag at $z=0.1$, comparable to the offset debated for DES-Y5, shifts the fitted $w$ as much as a true $w=-0.91$. The fit improvement $\dchi$ cannot separate them: a threshold exceeded by 5\% of the true-$w$ mocks is exceeded by 5\% of the step mocks too. The AIC, BIC, DIC and Bayes factor do no better: for one extra parameter they are thresholds on the same $\dchi$, exact or approximate. The tension between DESI and the supernovae left after $w$ is freed does better: at the same 5\% rate it flags 37.5\% of the step mocks and 98.5\% of mocks with an offset shaped unlike a change of $w$. In the real data without SH0ES, with the published covariances, the drop in DESI--supernova disagreement accounts for 54--74\% of the preference for $\wCDM$ across four supernova compilations, and almost no tension is left once $w$ is free. Pantheon+ falls below the residual-tension threshold, as do 62.5\% of the mocks with the step at $z=0.1$. The test therefore leaves both origins open. For Pantheon+, allowing for a 0.02 mag step in the supernova covariance lowers $\dchi$ from 4.66 to 2.80. The same calibration can be repeated for $w_0w_a$CDM.
+\end{abstract}
+
+\begin{keyword}
+dark energy \sep model comparison \sep dataset tension \sep supernova systematics \sep baryon acoustic oscillations
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}\label{sec:intro}
+
+Baryon acoustic oscillation (BAO) measurements from DESI DR2, combined with CMB data and Type Ia supernovae, prefer evolving dark energy ($w_0w_a$CDM) over a cosmological constant at 2.8--4.2$\sigma$ \cite{desi2025}. The preference depends on the supernova sample: it is larger with DES-Y5 than with Pantheon+, and it shrinks when DES-Y5 is recalibrated as DES-Dovekie \cite{popovic2025}. An offset of about 0.04 mag between low- and high-redshift supernovae in DES-Y5 relative to Pantheon+, measured on the supernovae common to both samples, has been debated as the cause \cite{efstathiou2024,vincenzi2025}.
+
+When cosmological datasets are combined, a tension can emerge even if $\LCDM$ fits each dataset well on its own. DESI and the supernovae, for example, may favour different matter densities. Besides statistical fluctuations, we consider two possible sources of this disagreement. If the true expansion history differs from $\LCDM$, fixing $w=-1$ can lead the two datasets to prefer different matter densities. A systematic offset in the supernova magnitudes can produce a similar disagreement even when $\LCDM$ is correct. In either case, allowing $w$ to vary can bring the estimates into closer agreement and improve the joint fit. We ask whether two kinds of comparison can distinguish a genuine shift in $w$ from a supernova offset. First, we compare two cosmological models using the same combined data. In principle, how much freeing $w$ improves the joint fit can differ between the two cases. We measure this improvement with the $\dchi$ test, information criteria \cite{akaike1974,schwarz1978,spiegelhalter2002} and the Bayes factor \cite{kass1995,trotta2008}, and ask whether $\LCDM$ and $\wCDM$ are easier to tell apart in one case than in the other. Second, we compare DESI with the supernovae within each model. We measure how closely the two datasets agree on their shared cosmological parameters, first with $w=-1$ and then with $w$ free \cite{maltoni2003,handley2019,lemos2019,raveri2019}.
+
+Within the same conceptual framework, Ref.~\cite{ormondroyd2025} compares evolving dark energy with an explicit supernova offset model through the Bayesian evidence, and Refs.~\cite{ong2025,ong2026} find that the $w_0w_a$CDM preference from DESI DR2, the CMB and DES-Y5 is driven by the resolution of a DESI \textit{vs.}\ DES-Y5 tension present only in $\LCDM$, a tension that shrinks with DES-Dovekie. These studies work on the observed data. We instead simulate both origins in mock universes with known truth (Section~\ref{sec:setup}) and measure how often each test tells true new physics from a supernova offset that shifts the $w$ of the joint fit by the same amount.
+
+As a controlled first case, we work with a constant equation of state $w$ ($\wCDM$): with one extra parameter, different supernova offsets can be tuned to shift the fitted $w$ by the same amount as a true $w\neq-1$, and the tension each leaves behind can be compared on equal terms. Our main result is that this residual tension partly separates the two origins, while the fit improvement does not (Section~\ref{sec:discrimination}). Section~\ref{sec:tools} explains why the usual model-comparison tools cannot do better than the fit improvement: for one extra parameter, the five common tools all reduce to a threshold on $\dchi$. Section~\ref{sec:real} applies the test to the real data, where little tension is left once $w$ is free, a result compatible with both origins. Section~\ref{sec:discussion} discusses the step to $w_0w_a$CDM, where a second parameter can absorb more offset shapes.
+
+\section{Data, mocks and statistics}\label{sec:setup}
+
+For our tests, we use DESI DR2 BAO \cite{desi2025lya,desi2025}, a BBN measurement of the baryon density, $\omega_b = 0.02218 \pm 0.00055$ \cite{schoneberg2024}, and four supernova compilations: Pantheon+ \cite{scolnic2022,brout2022}, Union3 \cite{rubin2023}, DES-Y5 \cite{desy5} and DES-Dovekie \cite{popovic2025}. Pantheon+ is used both with the SH0ES Cepheid calibration \cite{riess2022} and without it. We use BBN instead of CMB data\footnote{BAO measure distances in units of the sound horizon, which depends on $\omega_b$; BBN fixes $\omega_b$ independently of the CMB, as in the DESI BAO + BBN analyses \cite{desi2025}. This keeps the analysis at low redshift, free of the choices of CMB likelihood and lensing, focusing on late-time probes and their possible disagreement. It also keeps the thousands of mock fits more affordable. The method itself does not depend on this choice.} and we assume a spatially flat universe with one massive neutrino of 0.06 eV. We sample $H_0$, $\omega_b$ and $\omega_\mathrm{cdm}$, plus $w$ in $\wCDM$ with a flat prior on $[-3,-0.3]$; the scalar amplitude $A_s$ and spectral index $n_s$ are fixed, since BAO and supernovae do not constrain them. Supernova-only fits hold $\omega_b$ fixed at the BBN value and, without SH0ES, $H_0$ at 68 km\,s$^{-1}$\,Mpc$^{-1}$.\footnote{The exact value does not matter: $H_0$ is degenerate with the supernova absolute magnitude $M$, since supernova magnitudes depend on the two only through the combination $M - 5\log_{10}H_0$, so once $M$ is marginalised analytically every value of $H_0$ gives the same $\chi^2$.} Cosmic chronometers \cite{moresco2012,moresco2015,moresco2016,moresco2020} are left out: in a linear forecast with their full covariance they would shrink the uncertainty on $w$, $\sigma_w$, by only 0.3\% with SH0ES and 1.5\% without (Pantheon+).
+
+\textbf{With and without SH0ES.} With SH0ES the real data show no preference for $\wCDM$ ($\dchi = 1.47$, $w = -1.04 \pm 0.03$): the high local $H_0$ pulls $w$ below $-1$, the shape of the supernova Hubble diagram pulls it above, and the two effects nearly cancel. The disagreement between DESI and the supernovae is then dominated by the Hubble tension, which freeing $w$ does not reduce (Table~\ref{tab:real}) \cite{bernal2016,aylor2019,knox2020}, since $w$ changes the shape of the late-time expansion history but not its absolute calibration (the sound horizon for DESI, the Cepheid-calibrated supernova magnitude for SH0ES). We therefore use data with SH0ES only to weigh the model-comparison tools against each other (Section~\ref{sec:tools}). The real-data preference for $w>-1$ appears only without SH0ES, so the discrimination test (Section~\ref{sec:discrimination}) and the real-data analysis (Section~\ref{sec:real}) use the samples without SH0ES.
+
+To generate the mocks, we fix $w$ at its chosen true value, refit the other cosmological parameters to the real data and draw noise from published covariance matrices.
+
+\textbf{Mocks with SH0ES.} We use 500 mocks to compare the tools. We generate 200 with $w=-1$, and 50 each at $w = -1 \pm 0.03$, $-1 \pm 0.06$ and $-1 \pm 0.09$, i.e.\ nominal shifts of 1, 2 and $3\sigma_w$, with $\sigma_w = 0.031$ from the real data with SH0ES. Each is fitted with MCMC in Cobaya \cite{cobaya}, with CLASS \cite{class} for the expansion history and the sound horizon (four chains, Gelman--Rubin \cite{gelman1992} $R-1<0.01$), followed by a $\chi^2$ minimiser; the chains give DIC and the Bayes factor. Being drawn from one joint best fit, these mocks have no Hubble tension of their own. In the real data, freeing $w$ leaves this tension almost unchanged (Table~\ref{tab:real}), so it adds about the same $\chi^2$ to both models and barely changes their difference $\dchi$.\footnote{As we will see in Section~\ref{sec:tools}, in our context all five tools depend on the data only through $\dchi$, exactly or approximately, so leaving the tension out of the mocks should not change how they compare.}
+
+\textbf{Mocks without SH0ES.} Six mock universes, each with 200 noise realisations on Pantheon+ (1590 supernova entries),\footnote{The mocks are built on Pantheon+ because it is the only sample we use both with and without SH0ES. The method applies unchanged to the other samples, but its thresholds would have to be calibrated again.} test whether new physics can be told apart from a supernova systematic (Section~\ref{sec:discrimination}): $\LCDM$, a true $w=-0.91$, and four supernova offsets that shift the fitted $w$ to the same value. Every mock is fitted in both models, to the combined data and to each dataset alone. Each fit uses a minimiser started from eight random points and from seeded ones, such as the true parameters, and keeps the lowest $\chi^2$. MCMC chains on 40 of these mocks (10 each from the $\LCDM$, true-$w$, $z=0.1$ step and drift universes) check the minimiser and the DIC and Bayes-factor thresholds (Section~\ref{sec:tools}). The log Bayes factor $\ln B$ comes from the Savage--Dickey density ratio at $w=-1$ \cite{dickey1971}, estimated with a kernel density on the chains (GetDist \cite{getdist}) and checked against PolyChord \cite{polychord1,polychord2} on 10 of the mocks with SH0ES (mean difference $-0.03$, scatter 0.20).
+
+\textbf{An emulator check.} We also tested the likelihood emulator CLiENT \cite{janken2026} as a faster alternative; no result here uses it. Its $\chi^2$ carries a nearly constant offset that changes from one training run to the next (mean 0.0, spread 0.4 over 33 runs; $+2.1$ in one run that hit its iteration limit, enough to change the sign of $\dchi$). One call to the true likelihood at each run's best fit removes it, after which $\dchi$ agrees with the full pipeline to 0.06 on 20 mocks (see Section S2 of the Supplement).
+
+\textbf{Statistics.} The fit improvement is $\dchi = \chi^2_{\LCDM} - \chi^2_{\wCDM}$ at the best fits; positive values favour $\wCDM$. Likewise $\Delta X = X_{\LCDM} - X_{\wCDM}$ for AIC, BIC and DIC, while $\ln B>0$ favours $\LCDM$. We compute $\mathrm{DIC} = \langle\chi^2\rangle + p_D$, where $p_D = \langle\chi^2\rangle - \chi^2(\bar\theta)$ is the effective number of parameters, the angle brackets denote a posterior mean and $\bar\theta$ is the posterior mean of the parameters. The tension between DESI (BAO + BBN) and a supernova sample is the parameter goodness-of-fit statistic \cite{maltoni2003}, the best-fit form of the suspiciousness \cite{handley2019,lemos2019}:
+\begin{equation}
+Q = \chi^2_\mathrm{both} - \chi^2_\mathrm{DESI} - \chi^2_\mathrm{SN},
+\end{equation}
+the cost in $\chi^2$ of forcing the two datasets to share parameters. When they agree and the posteriors are near-Gaussian, $Q$ approximately follows a $\chi^2_d$ distribution, where $d$ is the number of parameters both datasets measure: without SH0ES, $d=1$ in $\LCDM$ ($\Om$) and $d=2$ in $\wCDM$ ($\Om$, $w$); SH0ES adds $H_0$. In that limit $Q = d - 2\ln S$, with $S$ the suspiciousness. $Q$ itself uses only best-fit $\chi^2$ values and assumes nothing about the shape of the posteriors; only its $\chi^2_d$ reference does. For the test of Section~\ref{sec:discrimination} we therefore set the threshold for $\QW$ from the mocks (5.34, instead of 5.99 from $\chi^2_2$).
+
+Writing the joint $\chi^2$ of each model as the sum of the two single-dataset minima plus $Q$ gives an exact split of the fit improvement:
+\begin{equation}\label{eq:split}
+\dchi_\mathrm{joint} = \left(\QL - \QW\right) + \dchi_\mathrm{DESI} + \dchi_\mathrm{SN}.
+\end{equation}
+The first term is the change in tension when $w$ is freed; it can be negative. The other two are each dataset's own preference. Eq.~\eqref{eq:split} is a partition of $\dchi$, not a test; Section~\ref{sec:discrimination} shows on mocks which of its parts helps tell whether the preference comes from new physics or from a supernova offset. Fitted in $\LCDM$, a $w$-like offset mostly moves the supernova estimate of $\Om$, creating tension with DESI, rather than worsening the supernova fit. When $w$ is freed, the strong degeneracy between $\Om$ and $w$ in the supernovae alone (correlation $-0.94$ for Pantheon+ without SH0ES) lets $w$ absorb that shift.
+
+\section{Model comparison for one extra parameter}\label{sec:tools}
+
+For one extra parameter, the $\dchi$ test, AIC and BIC favour $\wCDM$ exactly when $\dchi$ exceeds a fixed threshold; DIC and the Bayes factor do so approximately, for a near-Gaussian posterior. The thresholds on $\dchi$ are
+\begin{equation}\label{eq:cuts}
+\begin{array}{ccccc}
+\mathrm{AIC} & \mathrm{DIC} & \dchi\ \mathrm{test} & \ln B & \mathrm{BIC} \\[3pt]
+2 & \approx 2 & 3.84 & \approx 7.1 & \ln N = 7.4
+\end{array}
+\end{equation}
+where the Bayes-factor threshold is $2\ln[\Delta w_\mathrm{prior}/(\sqrt{2\pi}\,\sigma_w)]$ and $N$ is the number of data points ($\ln 13 \approx 2.6$ if only the BAO points are counted). In the regular, near-Gaussian regime, $\dchi$ approximately follows a $\chi^2_1$ distribution when $\LCDM$ is true \cite{wilks1938}, and a non-central $\chi^2_1$ with non-centrality $\lambda = ((w+1)/\sigma_w)^2$ when it is not. Taking $\sigma_w$ as the mean posterior width of $w$ over each universe's mocks (0.029--0.033), this predicts every rate with no tunable parameter.
+
+The 500 mocks with SH0ES confirm the prediction (Fig.~\ref{fig:rates}, Table~\ref{tab:rates}). On the 200 $\LCDM$ mocks the false-alarm rates run from 13.5\% for DIC to 2.0\% for the Bayes factor and BIC, in line with the predicted values, and the detection rates follow the same curves. With every tool's threshold recalibrated to 5\% false alarms (unlike Table~\ref{tab:rates}), none is detectably more powerful: at $w$ shifted by $\pm2\sigma_w$ ($w=-0.94$/$-1.06$), the $\dchi$ test detects 50\%/50\%, DIC 46\%/48\% and the Bayes factor 48\%/56\%, and every bootstrap interval on the differences includes zero (the widest reach 12 points on either side). Without SH0ES, on 40 mocks with chains, the Bayes-factor verdict agrees with its threshold on $\dchi$ (6.3--6.6 there) in all 40 cases, and DIC agrees with $\dchi>2$ in 39; the exception lies at the threshold ($\dchi = 2.19$).
+
+Two of the thresholds depend on a choice. The Bayes-factor threshold depends on the prior width, as expected from Lindley's paradox \cite{lindley1957,trotta2008}: 7.1 for $w\in[-3,-0.3]$, 5.1 for $[-1.5,-0.5]$ and 3.3 for $[-1.2,-0.8]$; a wider prior raises the threshold and makes $\LCDM$ easier to favour. The BIC threshold depends on how the data are counted: Union3 is published as 22 binned points, so $N=36$ and the threshold is 3.6, against 7.4--7.5 for the unbinned samples. Therefore, in this context, choosing different tools mostly moves the threshold on $\dchi$ and adds no information that $\dchi$ lacks.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Rule & threshold & \multicolumn{2}{c}{false alarms} & \multicolumn{3}{c}{detections} \\
+ & on $\dchi$ & theory & mocks & $1\sigma_w$ & $2\sigma_w$ & $3\sigma_w$ \\
+\midrule
+$\Delta$DIC $>0$ & $\approx 2$ & -- & 13.5\% & 27\% & 75\% & 91\% \\
+$\Delta$AIC $>0$ & 2 & 15.7\% & 12.5\% & 28\% & 78\% & 91\% \\
+$\dchi > 3.84$ & 3.84 & 5.0\% & 6.0\% & 13\% & 52\% & 81\% \\
+$\ln B < 0$ & 7.1 & 0.8\% & 2.0\% & 4\% & 25\% & 58\% \\
+$\Delta$BIC $>0$ ($N$ = all) & 7.4 & 0.6\% & 2.0\% & 4\% & 25\% & 54\% \\
+\bottomrule
+\end{tabular}}
+\caption{False-alarm and detection rates of the five rules on the 500 mocks with SH0ES: 200 with $w=-1$ and 50 at each shifted $w$. Detection rates average the positive and negative shifts of each nominal size. The $\ln B$ detection rates move by up to 6 points with the density estimator; its false-alarm rate does not.}
+\label{tab:rates}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{rates_vs_w.pdf}
+\caption{Fraction of mocks with SH0ES in which each tool favours $\wCDM$, against the shift of the true $w$ from $-1$ in units of that universe's $\sigma_w$. Points show the mocks, with 95\% intervals; curves show the non-central $\chi^2_1$ prediction for each tool's threshold on $\dchi$. DIC has no curve of its own, since its threshold is close to AIC's. Grey numbers give the true $w$ each set was generated with; symbols are offset horizontally for visibility.}
+\label{fig:rates}
+\end{figure}
+
+\section{Which test can tell a true shift in $w$ from a supernova offset?}\label{sec:discrimination}
+
+A joint fit can give $w\simeq -0.91$ if the expansion history really differs from $\LCDM$. A shift in the supernova magnitudes can pull the fit towards the same value. Here we simulate both cases and ask whether DESI and the supernovae still agree once $w$ is allowed to vary.
+
+We make mocks for DESI BAO, BBN and Pantheon+ without the SH0ES calibration. Each set contains 200 mocks. In the reference set, both datasets are generated with $w=-0.91$ and no offset. This value is close to the one inferred from the real data (best fit $-0.912$, posterior mean $-0.915$). In four other sets, $w=-1$ and we shift only the supernova magnitudes. Before fitting the mocks, we choose each offset's size using a Fisher calculation, which approximates how the predictions for the data change when the cosmological parameters vary slightly. We set the size so that the calculation predicts an upward shift of $0.09$ in the joint best-fit $w$. The four offsets vary with redshift $z$ in different ways.
+\begin{itemize}
+    \item The first offset shifts supernovae above $z=0.1$ by $-0.0365$ mag relative to those below. Its size is close to the $\sim$0.04 mag offset debated for DES-Y5 \cite{efstathiou2024,vincenzi2025}. The abrupt step is a choice for the mock test.
+    \item The second offset, the drift, grows as $-0.117\,z^2$ mag, reaching $-0.6$ mag at the highest redshift ($z=2.26$). This is a stress test of a distortion whose redshift dependence differs strongly from the effect of changing a constant $w$.
+    \item We also use a linear shift of $-0.0738\,z$ mag and a $-0.0551$ mag step above $z=0.4$, to test whether the same Fisher calculation can also predict how often these offsets leave detectable tension.
+\end{itemize}
+A sixth set with $w=-1$ and no offset serves as a check on the statistics (Section S1 of the Supplement). We set the threshold for each test so that it wrongly flags a supernova offset in 10 of the 200 mocks with a genuine shift in $w$ and no offset. At this common 5\% false-positive rate, we compare how often the tests detect each of the four simulated offsets (Table~\ref{tab:disc}).
+
+\textbf{Residual tension.} $\QW$ measures how much worse the fit gets when DESI and the supernovae must share one set of parameters in $\wCDM$. If the shift in $w$ is genuine, both datasets can be fitted with the same cosmology, up to measurement noise. A supernova offset can move the joint best-fit $w$ by the same amount and still make the supernovae prefer a different $w$ or matter density than DESI. That remaining disagreement raises $\QW$. A distortion that only worsens the supernova fit on its own can escape this test.
+
+Although the joint best-fit values of $w$ overlap (Fig.~\ref{fig:disc}), $\QW>5.34$ flags 37.5\% of the mocks with the $z=0.1$ step, 37.5\% with the linear offset, 59\% with the $z=0.4$ step and 98.5\% with the quadratic drift. For the $z=0.1$ step, the test misses the offset in 125 of 200 mocks (62.5\%) and detects it in the other 75. A low residual tension therefore leaves both explanations open.
+
+The fraction flagged for the $z=0.1$ step stays around one third at the theoretical $\chi^2_2$ threshold of 5.99, including when we keep only mocks that already favour $\wCDM$ ($\dchi>3.84$). This restriction lowers the detection rates for the linear offset and the $z=0.4$ step (see Section S1 of the Supplement).
+
+Freeing $w$ improves the joint fit by a similar amount in both cases. The mean gain $\dchi$ is 6.20 for the reference set, 5.49 for the $z=0.1$ step and 5.59 for the drift. The threshold of 15.27 flags 5\% of each offset set, the same fraction as in the reference set. Across randomly drawn pairs, the $z=0.1$ step mock has a larger $\dchi$ than the reference mock 46\% of the time (95\% interval 41--51\%). A score with no ability to distinguish the two would give 50\%. The other model-comparison tools rely on exact or approximate thresholds on the same fit improvement (Section~\ref{sec:tools}) and offer little independent information about the cause.
+
+Measuring the tension with $w$ fixed at $-1$ gives a similarly weak result for the $z=0.1$ step. Even when the shift in $w$ is genuine, fixing it at the wrong value can make DESI and the supernovae infer different matter densities. At its calibrated threshold of 12.54, $\QL$ flags 5\% of mocks with the $z=0.1$ step and 53\% with the drift.
+
+\textbf{The supernova fit alone.} The term $\Delta\chi^2_\mathrm{SN}$ in Eq.~\eqref{eq:split} measures how much freeing $w$ improves the fit to the supernovae alone. At a threshold of 5.01, this test flags 41\% of the $z=0.1$ step mocks, 3.5 percentage points more than $\QW$. To estimate the uncertainty in that gap, we resample the mocks with replacement. For each resample, we use the same draws for both tests and recalibrate both thresholds (a paired bootstrap). The 95\% interval for the difference, $\QW$ minus the supernova-only test, runs from $-18$ to $+10$ percentage points. This range includes zero. The supernova-only test detects 82\% of the drift mocks. It flags just 3.5\% of mocks with the linear offset and 21\% with the $z=0.4$ step, respectively 34 and 38 percentage points below the rates for $\QW$.
+
+The supernova-only test measures the gain in fit whether the supernovae prefer $w$ above or below $-1$. The median best-fit $w$ from the supernovae alone is $-0.73$ for the $z=0.1$ step, $-1.61$ for the drift and $-1.25$ for the $z=0.4$ step, even though the joint fits are centred near $-0.91$ in all three cases. For the linear offset, freeing $w$ rarely yields a large improvement in the supernova fit alone, while the comparison with DESI can still reveal disagreement. Of the statistics we compare, only $\QW$ flags at least 37.5\% of mocks for each tested offset.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & & \multicolumn{4}{c}{\% of mocks flagged as an offset} \\
+\cmidrule(l){3-6}
+Truth & $\lambda_Q$ & $\QW$ & $\Delta\chi^2_\mathrm{SN}$ & $\dchi$ & $\QL$ \\
+ & & $>5.34$ & $>5.01$ & $>15.27$ & $>12.54$ \\
+\midrule
+true $w=-0.91$ & 0 & 5 & 5 & 5 & 5 \\
+\addlinespace
+step at $z=0.1$ & 3.0 & 37.5 [25--50] & 41 [31--53] & 5 & 5 \\
+linear in $z$ & 3.3 & 37.5 [23--50] & 3.5 [1--8] & 5 & 20.5 \\
+step at $z=0.4$ & 5.3 & 59 [44--68] & 21 [12--32] & 5 & 25.5 \\
+drift $\propto z^2$ & 21.7 & 98.5 [95--100] & 82 [71--92] & 5 & 53 \\
+\bottomrule
+\end{tabular}
+\caption{Percentage of mocks that exceed the threshold for each test. Each threshold is set using the first row, where 5\% of mocks with a genuine shift in $w$ are falsely flagged as having an offset. The next four rows give the detection rates when an offset is present. Each row represents 200 mocks without SH0ES, with a mean joint best-fit $w$ close to $-0.91$. The Fisher calculation gives $\lambda_Q$, the extra $\chi^2$ cost of sharing parameters in $\wCDM$ in the absence of noise. Brackets give 95\% intervals obtained by resampling both the reference and offset sets and recalculating the threshold. The offset sets share the same noise draws, so their detection rates are correlated.}
+\label{tab:disc}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{discrimination.pdf}
+\caption{Joint best-fit $w$ (horizontal axis) and residual DESI--supernova tension $\QW$ (vertical axis, logarithmic scale) for the $\LCDM$, true-$w$, $z=0.1$ step and drift mock sets without SH0ES. The dashed line at 5.34 is the threshold above which a mock is flagged. By construction, 5\% of the true-$w$ mocks lie above it. The linear offset and the $z=0.4$ step are reported in Table~\ref{tab:disc}. The star marks the observed DESI + Pantheon+ result without SH0ES (Section~\ref{sec:real}).}
+\label{fig:disc}
+\end{figure}
+
+\section{The real data}\label{sec:real}
+
+For DESI + Pantheon+ without SH0ES, freeing $w$ lowers the tension from $\QL = 2.97$ to $\QW = 0.017$, far below the threshold 5.34 (star in Fig.~\ref{fig:disc}). Alone, DESI gives $(\Om, w) = (0.297 \pm 0.009$, $-0.924 \pm 0.079)$ and Pantheon+ $(0.284 \pm 0.069$, $-0.905 \pm 0.146)$: once $w$ is free, the two estimates nearly coincide. A value this low is rare in both mock sets: 1 of 200 true-$w$ mocks (exact 95\% binomial interval 0.01--2.8\%) and 0 of 200 step mocks ($<1.8\%$). With only one mock across the two sets reaching a value this low, we cannot tell which explanation more often produces such close agreement. Our test, however, answers a different question. Does the residual tension exceed 5.34, the threshold for flagging a possible supernova offset? Pantheon+ falls below that threshold, together with 125 of the 200 mocks with the $z=0.1$ step.
+
+\textbf{The supernova covariance.} Pantheon+ residuals scatter less than expected under the published covariance \cite{keeley2024}. The low $\QW$ persists when the supernova errors are shrunk by 6\%, which brings the supernova $\chi^2$ to its expected value (1587 for 1590 points), or when they are enlarged by adding a step term of 0.02 or 0.05 mag at $z=0.1$ to the covariance:\footnote{These sizes are choices for a sensitivity test, not measured uncertainties.} $\QW$ stays between 0.014 and 0.028. Allowing for such a step weakens the preference for $\wCDM$: the joint $\dchi$ falls from 4.66 to 2.80 and 2.36. The $\dchi$ test (threshold 3.84) then no longer favours $\wCDM$, while AIC (threshold 2) still does, and the best-fit $w$ barely moves ($-0.919$ and $-0.921$). The share of $\dchi$ due to the drop in tension, Eq.~\eqref{eq:split}, falls from 63\% to 49.5\% and 44\%: part of the disagreement between DESI and the supernovae that freeing $w$ removed is now absorbed by the possible step.
+
+\textbf{All four samples.} Without SH0ES, DESI combined with each supernova sample prefers $w>-1$, with $\dchi$ from 4.66 (Pantheon+) to 10.95 (DES-Y5) (Table~\ref{tab:real}). The preference appears only when the datasets are combined: alone, neither shows a significant preference for $\wCDM$ ($\dchi = 1.25$ for DESI, 0.45--1.84 for the supernovae). By Eq.~\eqref{eq:split}, between 54\% (Union3) and 74\% (DES-Y5) of the joint $\dchi$ comes from the drop in DESI--supernova disagreement on $\Om$ once $w$ is freed (Fig.~\ref{fig:split}, `share' in Table~\ref{tab:real}). This split only accounts for $\dchi$; it does not tell what caused the disagreement in $\LCDM$. In $\LCDM$ the tension runs from $Q = 3.0$ for Pantheon+ to 8.7 for DES-Y5, equivalent to 1.7$\sigma$ and 2.9$\sigma$ for a $\chi^2$ with one degree of freedom. Once $w$ is free, little of it is left: $Q$ falls to 0.02--0.97, values that a $\chi^2_2$ distribution exceeds 62--99\% of the time. Only Pantheon+ has a threshold calibrated on mocks (5.34); for the other samples the $\chi^2_2$ distribution is the only reference.
+
+Two other tension measures computed from each dataset's own chains, i.e. the parameter difference and the exact parameter shift \cite{raveri2019,raveri2021,leizerovich2024}, agree with $Q$ to 0.16$\sigma$ in $\LCDM$ (0.24$\sigma$ under the tested changes of burn-in and kernel width) and give at most about 0.5$\sigma$ in $\wCDM$; both were reproduced with the public \texttt{tensiometer} code \cite{raveri2019,raveri2020,raveri2021}.
+
+\textbf{Model-comparison verdicts.} Which tool favours $\wCDM$ depends on its threshold (Table~\ref{tab:real}). BIC, counting all data points, favours $\wCDM$ for Union3 and DES-Y5 and $\LCDM$ for Pantheon+ and DES-Dovekie; Union3 crosses only because its data are published as 22 bins, which gives $N=36$ and a threshold of 3.6. For Union3, $\ln B = -0.14$ is inconclusive: it is close to zero, and its numerical error, from the spread between the four MCMC chains, is 0.13, so even its sign is uncertain. With SH0ES, each dataset alone behaves as without SH0ES ($\dchi = 1.25$ for DESI, 0.33 for Pantheon+), but freeing $w$ no longer reduces the tension.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+DESI + BBN + & P+ \& SH0ES & Pantheon+ & Union3 & DES-Y5 & Dovekie \\
+\midrule
+$w$ & $-1.04(3)$ & $-0.92(4)$ & $-0.87(5)$ & $-0.87(4)$ & $-0.91(4)$ \\
+$\dchi$ & 1.47 & 4.66 & 6.72 & 10.95 & 5.83 \\
+$\Delta$BIC & $-6.0$ & $-2.7$ & $+3.1$ & $+3.4$ & $-1.7$ \\
+$\ln B$ & $+2.76$ & $+1.10$ & $-0.14$ & $-2.17$ & $+0.55$ \\
+$\QL$ & 21.99 & 2.97 & 4.61 & 8.66 & 3.62 \\
+$\QW$ & 22.10 & 0.02 & 0.97 & 0.53 & 0.28 \\
+share & -- & 63\% & 54\% & 74\% & 57\% \\
+\bottomrule
+\end{tabular}}
+\caption{Fits to the real data. $w$: posterior mean, with the standard deviation in the last digit. $\Delta$BIC counts all data points; positive $\Delta$BIC and negative $\ln B$ favour $\wCDM$. Where $w=-1$ lies far in the posterior tail, $\ln B$ depends on the density estimator (DES-Y5: $-1.7$ to $-2.2$), without changing any verdict. Share: fraction of $\dchi$ due to the change in tension, Eq.~\eqref{eq:split}. $\Delta$AIC equals $\dchi-2$ exactly, and $\Delta$DIC to within 0.3.}
+\label{tab:real}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{tension_split.pdf}
+\caption{The joint $\dchi$ of each real sample without SH0ES, split as in Eq.~\eqref{eq:split} into the drop in tension when $w$ is freed and the improvements of the DESI and supernova fits alone; the total is given at each bar's end. The smallest part, Pantheon+ alone, is 0.45.}
+\label{fig:split}
+\end{figure}
+
+\section{Discussion and conclusions}\label{sec:discussion}
+
+A model preference, whichever tool reports it, does not identify its origin. For one extra parameter the five common tools differ mainly in the threshold they set on $\dchi$ (exactly so for three of them), and two of those thresholds depend on a choice: the prior width and how the data are counted. What the preference cannot show can appear in the tension between DESI and the supernovae that remains once $w$ is freed. We set each test so that it wrongly flags 5\% of the true-$w$ mocks as offsets. At that rate $\dchi$ also flags only 5\% of the offset mocks, so it cannot tell the two apart. The residual tension $\QW$ flags 37.5--59\% of the three offsets that resemble a change of $w$, and 98.5\% of the drift, which does not; these rates follow the linear-model forecast. On the other hand, the improvement of the supernova fit alone, $\Delta\chi^2_\mathrm{SN}$, used as a test in the same way, matches $\QW$ for the $z=0.1$ step (41\%) but flags fewer of the drift (82\%, against 98.5\%), only 21\% of the $z=0.4$ step and 3.5\% of the linear offset; only $\QW$ catches more than a third of every shape. We therefore recommend reporting the tension between datasets inside the extended model (here $\wCDM$) next to any model preference, with its false-positive rate measured on mocks.
+
+\textbf{Limits.} The test can only compare the alternatives we specified; it cannot prove where a preference comes from. For a step at $z=0.1$ comparable in size to the offset debated for DES-Y5, 125 of 200 mocks fall below the residual-tension threshold. The redshift dependence of all four offsets is assumed, and the quadratic drift is a deliberate stress test. The results also rest on one extra parameter, near-Gaussian posteriors and the published supernova covariances, and the mocks use Pantheon+ only. Finally, among the tension measures only $Q$ was calibrated on mocks; the others were compared on the real data alone.
+
+\textbf{Towards $w_0w_a$CDM.} We used a constant $w$ because one parameter lets different offsets be matched to the same shift. With $w_0$ and $w_a$ free, the fit can absorb more offset shapes, and without SH0ES the datasets share up to three parameters ($\Om$, $w_0$, $w_a$), so the thresholds and detection rates must be calibrated again; the method itself carries over unchanged. We will address this in future work.
+
+\section*{Acknowledgements}
+
+A.S. acknowledges support from the European Union's Horizon Europe research and innovation programme under the Marie Sk{\l}odowska-Curie grant agreement No.~101272532 (MALTA4COSMO).
+
+Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Executive Agency (REA). Neither the European Union nor the granting authority can be held responsible for them.
+
+\section*{Data and code availability}
+Code and analysis scripts are available at \url{https://github.com/Alecs96/wcdm-vs-systematics-paper}, archived together with all fits (mocks, chains, minimiser outputs) at \href{https://doi.org/10.5281/zenodo.24751895}{\mbox{doi:10.5281/zenodo.24751895}}.
+
+\begin{thebibliography}{99}
+\bibitem{desi2025} M.~Abdul-Karim et al.\ (DESI Collaboration), DESI DR2 Results II: Measurements of baryon acoustic oscillations and cosmological constraints, Phys.\ Rev.\ D 112 (2025) 083515, arXiv:2503.14738. https://doi.org/10.1103/tr6y-kpc6.
+
+\bibitem{popovic2025} B.~Popovic et al., The Dark Energy Survey supernova program: a reanalysis of cosmology results and evidence for evolving dark energy with an updated Type Ia supernova calibration, Mon.\ Not.\ R.\ Astron.\ Soc.\ 548 (2026) stag632, arXiv:2511.07517. https://doi.org/10.1093/mnras/stag632.
+
+\bibitem{efstathiou2024} G.~Efstathiou, Evolving dark energy or supernovae systematics?, Mon.\ Not.\ R.\ Astron.\ Soc.\ 538 (2025) 875, arXiv:2408.07175. https://doi.org/10.1093/mnras/staf301.
+
+\bibitem{vincenzi2025} M.~Vincenzi et al., Comparing the DES-SN5YR and Pantheon+ SN cosmology analyses: investigation based on `evolving dark energy or supernovae systematics'?, Mon.\ Not.\ R.\ Astron.\ Soc.\ 541 (2025) 2585, arXiv:2501.06664. https://doi.org/10.1093/mnras/staf943.
+
+\bibitem{akaike1974} H.~Akaike, A new look at the statistical model identification, IEEE Trans.\ Autom.\ Control 19 (1974) 716. https://doi.org/10.1109/TAC.1974.1100705.
+
+\bibitem{schwarz1978} G.~Schwarz, Estimating the dimension of a model, Ann.\ Stat.\ 6 (1978) 461. https://doi.org/10.1214/aos/1176344136.
+
+\bibitem{spiegelhalter2002} D.~J.~Spiegelhalter, N.~G.~Best, B.~P.~Carlin, A.~van der Linde, Bayesian measures of model complexity and fit, J.\ R.\ Stat.\ Soc.\ B 64 (2002) 583. https://doi.org/10.1111/1467-9868.00353.
+
+\bibitem{kass1995} R.~E.~Kass, A.~E.~Raftery, Bayes factors, J.\ Am.\ Stat.\ Assoc.\ 90 (1995) 773. https://doi.org/10.1080/01621459.1995.10476572.
+
+\bibitem{trotta2008} R.~Trotta, Bayes in the sky: Bayesian inference and model selection in cosmology, Contemp.\ Phys.\ 49 (2008) 71, arXiv:0803.4089. https://doi.org/10.1080/00107510802066753.
+
+\bibitem{maltoni2003} M.~Maltoni, T.~Schwetz, Testing the statistical compatibility of independent data sets, Phys.\ Rev.\ D 68 (2003) 033020, arXiv:hep-ph/0304176. https://doi.org/10.1103/PhysRevD.68.033020.
+
+\bibitem{handley2019} W.~Handley, P.~Lemos, Quantifying tensions in cosmological parameters: interpreting the DES evidence ratio, Phys.\ Rev.\ D 100 (2019) 043504, arXiv:1902.04029. https://doi.org/10.1103/PhysRevD.100.043504.
+
+\bibitem{lemos2019} P.~Lemos et al., Quantifying suspiciousness within correlated data sets, Mon.\ Not.\ R.\ Astron.\ Soc.\ 496 (2020) 4647, arXiv:1910.07820. https://doi.org/10.1093/mnras/staa1836.
+
+\bibitem{raveri2019} M.~Raveri, W.~Hu, Concordance and discordance in cosmology, Phys.\ Rev.\ D 99 (2019) 043506, arXiv:1806.04649. https://doi.org/10.1103/PhysRevD.99.043506.
+
+\bibitem{ormondroyd2025} A.~N.~Ormondroyd et al., Dynamic or systematic? Bayesian model selection between dark energy and supernova biases, Mon.\ Not.\ R.\ Astron.\ Soc.\ 548 (2026) stag615, arXiv:2509.13220. https://doi.org/10.1093/mnras/stag615.
+
+\bibitem{ong2025} D.~D.~Y.~Ong, D.~Yallup, W.~Handley, A Bayesian perspective on evidence for evolving dark energy, preprint, arXiv:2511.10631 (2025). https://doi.org/10.48550/arXiv.2511.10631.
+
+\bibitem{ong2026} D.~D.~Y.~Ong, D.~Yallup, W.~Handley, The Bayesian view of DESI DR2 with unimpeded: evidence and tension in a combined analysis with CMB and supernovae across cosmological models, preprint, arXiv:2603.05472 (2026). https://doi.org/10.48550/arXiv.2603.05472.
+
+\bibitem{desi2025lya} M.~Abdul-Karim et al.\ (DESI Collaboration), DESI DR2 Results I: Baryon acoustic oscillations from the Lyman alpha forest, Phys.\ Rev.\ D 112 (2025) 083514, arXiv:2503.14739. https://doi.org/10.1103/2wwn-xjm5.
+
+\bibitem{schoneberg2024} N.~Sch\"oneberg, The 2024 BBN baryon abundance update, J.\ Cosmol.\ Astropart.\ Phys.\ 06 (2024) 006, arXiv:2401.15054. https://doi.org/10.1088/1475-7516/2024/06/006.
+
+\bibitem{scolnic2022} D.~Scolnic et al., The Pantheon+ analysis: the full data set and light-curve release, Astrophys.\ J.\ 938 (2022) 113, arXiv:2112.03863. https://doi.org/10.3847/1538-4357/ac8b7a.
+
+\bibitem{brout2022} D.~Brout et al., The Pantheon+ analysis: cosmological constraints, Astrophys.\ J.\ 938 (2022) 110, arXiv:2202.04077. https://doi.org/10.3847/1538-4357/ac8e04.
+
+\bibitem{rubin2023} D.~Rubin et al., Union through UNITY: cosmology with 2000 SNe using a unified Bayesian framework, Astrophys.\ J.\ 986 (2025) 231, arXiv:2311.12098. https://doi.org/10.3847/1538-4357/adc0a5.
+
+\bibitem{desy5} T.~M.~C.~Abbott et al.\ (DES Collaboration), The Dark Energy Survey: cosmology results with $\sim$1500 new high-redshift Type Ia supernovae using the full 5 yr data set, Astrophys.\ J.\ Lett.\ 973 (2024) L14, arXiv:2401.02929. https://doi.org/10.3847/2041-8213/ad6f9f.
+
+\bibitem{riess2022} A.~G.~Riess et al., A comprehensive measurement of the local value of the Hubble constant with 1 km/s/Mpc uncertainty from the Hubble Space Telescope and the SH0ES team, Astrophys.\ J.\ Lett.\ 934 (2022) L7, arXiv:2112.04510. https://doi.org/10.3847/2041-8213/ac5c5b.
+
+\bibitem{moresco2012} M.~Moresco et al., Improved constraints on the expansion rate of the Universe up to $z\sim1.1$ from the spectroscopic evolution of cosmic chronometers, J.\ Cosmol.\ Astropart.\ Phys.\ 08 (2012) 006, arXiv:1201.3609. https://doi.org/10.1088/1475-7516/2012/08/006.
+
+\bibitem{moresco2015} M.~Moresco, Raising the bar: new constraints on the Hubble parameter with cosmic chronometers at $z\sim2$, Mon.\ Not.\ R.\ Astron.\ Soc.\ 450 (2015) L16, arXiv:1503.01116. https://doi.org/10.1093/mnrasl/slv037.
+
+\bibitem{moresco2016} M.~Moresco et al., A 6\% measurement of the Hubble parameter at $z\sim0.45$: direct evidence of the epoch of cosmic re-acceleration, J.\ Cosmol.\ Astropart.\ Phys.\ 05 (2016) 014, arXiv:1601.01701. https://doi.org/10.1088/1475-7516/2016/05/014.
+
+\bibitem{moresco2020} M.~Moresco et al., Setting the stage for cosmic chronometers. II. Impact of stellar population synthesis models systematics and full covariance matrix, Astrophys.\ J.\ 898 (2020) 82, arXiv:2003.07362. https://doi.org/10.3847/1538-4357/ab9eb0.
+
+\bibitem{bernal2016} J.~L.~Bernal, L.~Verde, A.~G.~Riess, The trouble with $H_0$, J.\ Cosmol.\ Astropart.\ Phys.\ 10 (2016) 019, arXiv:1607.05617. https://doi.org/10.1088/1475-7516/2016/10/019.
+
+\bibitem{aylor2019} K.~Aylor et al., Sounds discordant: classical distance ladder and $\Lambda$CDM-based determinations of the cosmological sound horizon, Astrophys.\ J.\ 874 (2019) 4, arXiv:1811.00537. https://doi.org/10.3847/1538-4357/ab0898.
+
+\bibitem{knox2020} L.~Knox, M.~Millea, Hubble constant hunter's guide, Phys.\ Rev.\ D 101 (2020) 043533, arXiv:1908.03663. https://doi.org/10.1103/PhysRevD.101.043533.
+
+\bibitem{cobaya} J.~Torrado, A.~Lewis, Cobaya: code for Bayesian analysis of hierarchical physical models, J.\ Cosmol.\ Astropart.\ Phys.\ 05 (2021) 057, arXiv:2005.05290. https://doi.org/10.1088/1475-7516/2021/05/057.
+
+\bibitem{class} D.~Blas, J.~Lesgourgues, T.~Tram, The Cosmic Linear Anisotropy Solving System (CLASS). Part II: approximation schemes, J.\ Cosmol.\ Astropart.\ Phys.\ 07 (2011) 034, arXiv:1104.2933. https://doi.org/10.1088/1475-7516/2011/07/034.
+
+\bibitem{gelman1992} A.~Gelman, D.~B.~Rubin, Inference from iterative simulation using multiple sequences, Stat.\ Sci.\ 7 (1992) 457. https://doi.org/10.1214/ss/1177011136.
+
+\bibitem{dickey1971} J.~M.~Dickey, The weighted likelihood ratio, linear hypotheses on normal location parameters, Ann.\ Math.\ Stat.\ 42 (1971) 204. https://doi.org/10.1214/aoms/1177693507.
+
+\bibitem{getdist} A.~Lewis, GetDist: a Python package for analysing Monte Carlo samples, J.\ Cosmol.\ Astropart.\ Phys.\ 08 (2025) 025, arXiv:1910.13970. https://doi.org/10.1088/1475-7516/2025/08/025.
+
+\bibitem{polychord1} W.~J.~Handley, M.~P.~Hobson, A.~N.~Lasenby, PolyChord: nested sampling for cosmology, Mon.\ Not.\ R.\ Astron.\ Soc.\ 450 (2015) L61, arXiv:1502.01856. https://doi.org/10.1093/mnrasl/slv047.
+
+\bibitem{polychord2} W.~J.~Handley, M.~P.~Hobson, A.~N.~Lasenby, PolyChord: next-generation nested sampling, Mon.\ Not.\ R.\ Astron.\ Soc.\ 453 (2015) 4385, arXiv:1506.00171. https://doi.org/10.1093/mnras/stv1911.
+
+\bibitem{janken2026} L.~Janken, S.~Hannestad, T.~Tram, A.~Nygaard, CLiENT: A new tool for emulating cosmological likelihoods using deep neural networks, J.\ Cosmol.\ Astropart.\ Phys.\ 08 (2026) 018, arXiv:2512.17509. https://doi.org/10.1088/1475-7516/2026/08/018.
+
+\bibitem{wilks1938} S.~S.~Wilks, The large-sample distribution of the likelihood ratio for testing composite hypotheses, Ann.\ Math.\ Stat.\ 9 (1938) 60. https://doi.org/10.1214/aoms/1177732360.
+
+\bibitem{lindley1957} D.~V.~Lindley, A statistical paradox, Biometrika 44 (1957) 187. https://doi.org/10.1093/biomet/44.1-2.187.
+
+\bibitem{keeley2024} R.~E.~Keeley, A.~Shafieloo, B.~L'Huillier, An analysis of variance of the Pantheon+ dataset: systematics in the covariance matrix?, Universe 10 (2024) 439, arXiv:2212.07917. https://doi.org/10.3390/universe10120439.
+
+\bibitem{raveri2021} M.~Raveri, C.~Doux, Non-Gaussian estimates of tensions in cosmological parameters, Phys.\ Rev.\ D 104 (2021) 043504, arXiv:2105.03324. https://doi.org/10.1103/PhysRevD.104.043504.
+
+\bibitem{leizerovich2024} M.~Leizerovich, S.~J.~Landau, C.~G.~Sc\'occola, Tensions in cosmology: a discussion of statistical tools to determine inconsistencies, Phys.\ Lett.\ B 855 (2024) 138844, arXiv:2312.08542. https://doi.org/10.1016/j.physletb.2024.138844.
+
+\bibitem{raveri2020} M.~Raveri, G.~Zacharegkas, W.~Hu, Quantifying concordance of correlated cosmological data sets, Phys.\ Rev.\ D 101 (2020) 103527, arXiv:1912.04880. https://doi.org/10.1103/PhysRevD.101.103527.
+
+\end{thebibliography}
+
+\end{document}

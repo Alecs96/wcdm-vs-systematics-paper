@@ -1,0 +1,112 @@
+
+=== w-1.09: 50 mocks — DETECTION rates (true w = -1.09)
+  rule                              measured [95% range]
+  delta chi2 > 3.84 (Wilks 95%)     82.0% [68.6, 91.4]
+  delta AIC > 0                     88.0% [75.7, 95.5]
+  delta AIC > 2                     82.0% [68.6, 91.4]
+  delta BIC > 0, N = all            56.0% [41.3, 70.0]
+  delta BIC > 2, N = all            46.0% [31.8, 60.7]
+  delta BIC > 0, N = BAO            86.0% [73.3, 94.2]
+  delta BIC > 2, N = BAO            78.0% [64.0, 88.5]
+  delta DIC > 0                     88.0% [75.7, 95.5]
+  delta DIC > 2                     80.0% [66.3, 90.0]
+  ln B < 0 (Savage-Dickey)          60.0% [45.2, 73.6]
+  ln B < -1 (Savage-Dickey)         52.0% [37.4, 66.3]
+  suspiciousness p < 0.05           78.0% [64.0, 88.5]
+  mean delta chi2 9.25 (Wilks under the null: 1); mean extra pD of wCDM 1.02 (1 extra parameter)
+
+=== w-1.06: 50 mocks — DETECTION rates (true w = -1.06)
+  rule                              measured [95% range]
+  delta chi2 > 3.84 (Wilks 95%)     54.0% [39.3, 68.2]
+  delta AIC > 0                     80.0% [66.3, 90.0]
+  delta AIC > 2                     50.0% [35.5, 64.5]
+  delta BIC > 0, N = all            22.0% [11.5, 36.0]
+  delta BIC > 2, N = all            12.0% [ 4.5, 24.3]
+  delta BIC > 0, N = BAO            64.0% [49.2, 77.1]
+  delta BIC > 2, N = BAO            46.0% [31.8, 60.7]
+  delta DIC > 0                     76.0% [61.8, 86.9]
+  delta DIC > 2                     52.0% [37.4, 66.3]
+  ln B < 0 (Savage-Dickey)          24.0% [13.1, 38.2]
+  ln B < -1 (Savage-Dickey)         16.0% [ 7.2, 29.1]
+  suspiciousness p < 0.05           54.0% [39.3, 68.2]
+  mean delta chi2 4.87 (Wilks under the null: 1); mean extra pD of wCDM 1.00 (1 extra parameter)
+
+=== w-1.03: 50 mocks — DETECTION rates (true w = -1.03)
+  rule                              measured [95% range]
+  delta chi2 > 3.84 (Wilks 95%)     16.0% [ 7.2, 29.1]
+  delta AIC > 0                     26.0% [14.6, 40.3]
+  delta AIC > 2                     16.0% [ 7.2, 29.1]
+  delta BIC > 0, N = all             4.0% [ 0.5, 13.7]
+  delta BIC > 2, N = all             2.0% [ 0.1, 10.6]
+  delta BIC > 0, N = BAO            22.0% [11.5, 36.0]
+  delta BIC > 2, N = BAO            16.0% [ 7.2, 29.1]
+  delta DIC > 0                     26.0% [14.6, 40.3]
+  delta DIC > 2                     16.0% [ 7.2, 29.1]
+  ln B < 0 (Savage-Dickey)           4.0% [ 0.5, 13.7]
+  ln B < -1 (Savage-Dickey)          2.0% [ 0.1, 10.6]
+  suspiciousness p < 0.05           16.0% [ 7.2, 29.1]
+  mean delta chi2 2.02 (Wilks under the null: 1); mean extra pD of wCDM 1.01 (1 extra parameter)
+
+=== w-1.00: 200 mocks — FALSE-ALARM rates (true w = -1)
+  rule                              measured [95% range]   ideal (Wilks)
+  delta chi2 > 3.84 (Wilks 95%)      6.0% [ 3.1, 10.2]     5.0%
+  delta AIC > 0                     12.5% [ 8.3, 17.9]    15.7%
+  delta AIC > 2                      5.5% [ 2.8,  9.6]     4.6%
+  delta BIC > 0, N = all             2.0% [ 0.5,  5.0]     0.6%
+  delta BIC > 2, N = all             0.0% [ 0.0,  1.8]     0.2%
+  delta BIC > 0, N = BAO             9.0% [ 5.4, 13.9]    10.9%
+  delta BIC > 2, N = BAO             3.5% [ 1.4,  7.1]     3.3%
+  delta DIC > 0                     13.5% [ 9.1, 19.0]
+  delta DIC > 2                      6.0% [ 3.1, 10.2]
+  ln B < 0 (Savage-Dickey)           2.0% [ 0.5,  5.0]
+  ln B < -1 (Savage-Dickey)          0.0% [ 0.0,  1.8]
+  suspiciousness p < 0.05            7.0% [ 3.9, 11.5]
+  mean delta chi2 1.00 (Wilks under the null: 1); mean extra pD of wCDM 0.99 (1 extra parameter)
+
+=== w-0.97: 50 mocks — DETECTION rates (true w = -0.97)
+  rule                              measured [95% range]
+  delta chi2 > 3.84 (Wilks 95%)     10.0% [ 3.3, 21.8]
+  delta AIC > 0                     30.0% [17.9, 44.6]
+  delta AIC > 2                     10.0% [ 3.3, 21.8]
+  delta BIC > 0, N = all             4.0% [ 0.5, 13.7]
+  delta BIC > 2, N = all             0.0% [ 0.0,  7.1]
+  delta BIC > 0, N = BAO            26.0% [14.6, 40.3]
+  delta BIC > 2, N = BAO             8.0% [ 2.2, 19.2]
+  delta DIC > 0                     28.0% [16.2, 42.5]
+  delta DIC > 2                     10.0% [ 3.3, 21.8]
+  ln B < 0 (Savage-Dickey)           4.0% [ 0.5, 13.7]
+  ln B < -1 (Savage-Dickey)          0.0% [ 0.0,  7.1]
+  suspiciousness p < 0.05           10.0% [ 3.3, 21.8]
+  mean delta chi2 1.77 (Wilks under the null: 1); mean extra pD of wCDM 1.01 (1 extra parameter)
+
+=== w-0.94: 50 mocks — DETECTION rates (true w = -0.94)
+  rule                              measured [95% range]
+  delta chi2 > 3.84 (Wilks 95%)     50.0% [35.5, 64.5]
+  delta AIC > 0                     76.0% [61.8, 86.9]
+  delta AIC > 2                     50.0% [35.5, 64.5]
+  delta BIC > 0, N = all            28.0% [16.2, 42.5]
+  delta BIC > 2, N = all            16.0% [ 7.2, 29.1]
+  delta BIC > 0, N = BAO            66.0% [51.2, 78.8]
+  delta BIC > 2, N = BAO            38.0% [24.7, 52.8]
+  delta DIC > 0                     74.0% [59.7, 85.4]
+  delta DIC > 2                     50.0% [35.5, 64.5]
+  ln B < 0 (Savage-Dickey)          26.0% [14.6, 40.3]
+  ln B < -1 (Savage-Dickey)         16.0% [ 7.2, 29.1]
+  suspiciousness p < 0.05           52.0% [37.4, 66.3]
+  mean delta chi2 5.04 (Wilks under the null: 1); mean extra pD of wCDM 1.01 (1 extra parameter)
+
+=== w-0.91: 50 mocks — DETECTION rates (true w = -0.91)
+  rule                              measured [95% range]
+  delta chi2 > 3.84 (Wilks 95%)     80.0% [66.3, 90.0]
+  delta AIC > 0                     94.0% [83.5, 98.7]
+  delta AIC > 2                     78.0% [64.0, 88.5]
+  delta BIC > 0, N = all            52.0% [37.4, 66.3]
+  delta BIC > 2, N = all            44.0% [30.0, 58.7]
+  delta BIC > 0, N = BAO            92.0% [80.8, 97.8]
+  delta BIC > 2, N = BAO            72.0% [57.5, 83.8]
+  delta DIC > 0                     94.0% [83.5, 98.7]
+  delta DIC > 2                     78.0% [64.0, 88.5]
+  ln B < 0 (Savage-Dickey)          56.0% [41.3, 70.0]
+  ln B < -1 (Savage-Dickey)         46.0% [31.8, 60.7]
+  suspiciousness p < 0.05           80.0% [66.3, 90.0]
+  mean delta chi2 9.16 (Wilks under the null: 1); mean extra pD of wCDM 1.00 (1 extra parameter)

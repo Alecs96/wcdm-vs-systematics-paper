@@ -1,0 +1,58 @@
+# True universes of the mocks: best fit of the real data with w held
+# fixed. Written by mocks/find_universes.py; do not edit by hand.
+w-1.09:
+  H0: 71.94926247957964
+  omega_b: 0.02273982711478815
+  omega_cdm: 0.1385546557485058
+  w0_fld: -1.09
+  chi2_real_data: 1485.719
+w-1.06:
+  H0: 71.36109127496033
+  omega_b: 0.022866767649587796
+  omega_cdm: 0.13517404199688202
+  w0_fld: -1.06
+  chi2_real_data: 1483.383
+w-1.03:
+  H0: 70.75774293815367
+  omega_b: 0.022995397471808746
+  omega_cdm: 0.13175859562847209
+  w0_fld: -1.03
+  chi2_real_data: 1482.865
+w-1.00:
+  H0: 70.13322325721863
+  omega_b: 0.023125160057508483
+  omega_cdm: 0.12837479450811712
+  w0_fld: -1.0
+  chi2_real_data: 1484.289
+w-0.97:
+  H0: 69.4976426670732
+  omega_b: 0.02325722443189452
+  omega_cdm: 0.12496434397010701
+  w0_fld: -0.97
+  chi2_real_data: 1487.789
+w-0.94:
+  H0: 68.84966950575524
+  omega_b: 0.023394900449015002
+  omega_cdm: 0.12162184557051067
+  w0_fld: -0.94
+  chi2_real_data: 1493.502
+w-0.91:
+  H0: 68.18599661856537
+  omega_b: 0.023532640501504713
+  omega_cdm: 0.11826831075478038
+  w0_fld: -0.91
+  chi2_real_data: 1501.575
+nosh-w-1.00:
+  H0: 68.66944575237918
+  omega_b: 0.022184133424496995
+  omega_cdm: 0.12047001557369239
+  w0_fld: -1.0
+  chi2_real_data: 1416.177
+  supernovae: pantheonplus
+nosh-w-0.91:
+  H0: 66.15050464727362
+  omega_b: 0.02217965409345822
+  omega_cdm: 0.10714460670075208
+  w0_fld: -0.91
+  chi2_real_data: 1411.522
+  supernovae: pantheonplus

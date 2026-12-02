@@ -1,0 +1,23 @@
+# python analysis/cc_forecast.py (2026-11-09; linear model, no chains)
+=== 1. sigma_w from the linear model
+  with SH0ES     DESI + SN + BBN: 0.0313;  + CC (full): 0.0312 (0.3% smaller);  + CC (diagonal): 0.0309 (1.0% smaller);  + CC (diagonal / 2): 0.0307 (1.9% smaller)
+  without SH0ES  DESI + SN + BBN: 0.0414;  + CC (full): 0.0408 (1.5% smaller);  + CC (diagonal): 0.0392 (5.3% smaller);  + CC (diagonal / 2): 0.0377 (8.9% smaller)
+=== 2. Without SH0ES: discrimination forecast (CC on the DESI side)
+  truth            data            bias w  lambda dchi2  P(dchi2>3.84)  Q_LCDM flag  Q_wCDM flag
+  real w = -0.91   no CC           +0.090          4.72            58%          44%           5%
+  real w = -0.91   full            +0.090          4.87            60%          44%           5%
+  real w = -0.91   diagonal        +0.090          5.26            63%          46%           5%
+  real w = -0.91   diagonal / 2    +0.090          5.69            66%          48%           5%
+  step z = 0.1     no CC           +0.090          4.71            58%          49%          32%
+  step z = 0.1     full            +0.088          4.64            58%          49%          33%
+  step z = 0.1     diagonal        +0.083          4.47            56%          50%          35%
+  step z = 0.1     diagonal / 2    +0.078          4.32            55%          50%          37%
+  z^2 drift        no CC           +0.090          4.72            58%          97%          99%
+  z^2 drift        full            +0.089          4.71            58%          97%          99%
+  z^2 drift        diagonal        +0.085          4.73            58%          97%          99%
+  z^2 drift        diagonal / 2    +0.082          4.73            59%          97%          99%
+=== 3. CC alone, flat LCDM (H0, Omega_m free; 1-sigma from the profile)
+  full           H0 = 67.0, Omega_m = 0.338 (68%: 0.253 to 0.446)
+  diagonal       H0 = 66.8, Omega_m = 0.338 (68%: 0.253 to 0.445)
+  diagonal / 2   H0 = 66.8, Omega_m = 0.338 (68%: 0.277 to 0.410)
+  for comparison: DESI (BAO + BBN) 0.298 +- 0.008; supernovae alone 0.33-0.36

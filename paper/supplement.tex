@@ -1,0 +1,52 @@
+\documentclass[5p,number]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,xcolor}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\dchi}{\Delta\chi^2}
+\newcommand{\LCDM}{\Lambda\mathrm{CDM}}
+\newcommand{\wCDM}{w\mathrm{CDM}}
+\newcommand{\QW}{Q_{\wCDM}}
+\newcommand{\note}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+\begin{frontmatter}
+\title{Supplementary material: Can we distinguish a genuine $w\neq-1$ from supernova systematics? A mock-calibrated test of model comparison and dataset tension with DESI DR2}
+\end{frontmatter}
+
+\section*{S1. Checks on the residual-tension test}
+
+All checks in this section use DESI BAO + BBN and Pantheon+ without SH0ES, with 200 mocks per universe. The Fisher calculation used to choose the offsets also predicts the residual tension. It estimates the extra $\chi^2$ cost, $\lambda_Q$, of fitting both datasets with shared parameters in $\wCDM$ when there is no noise. This cost is zero for a genuine shift in $w$. With noise, the linear approximation gives a non-central $\chi^2_2$ distribution for $\QW$, with mean $2+\lambda_Q$. The two degrees of freedom come from the two parameters shared by DESI and the supernovae, $\Omega_\mathrm{m}$ and $w$. The offsets with the largest predicted costs also have the highest detection rates. The forecast reproduces the mean $\QW$ to within 0.4 for the two steps and the linear offset. For the quadratic drift, it predicts 23.7, compared with 20.3 in the mocks.
+
+The $\chi^2_2$ distribution has a 95th percentile of 5.99. The same percentile in the 200 true-$w$ mocks is 5.34. As a separate check, in the mocks generated with $w=-1$ and no offset, the mean $Q$ is 0.97 in $\LCDM$ and 2.23 in $\wCDM$. The respective $\chi^2$ expectations are 1 and 2, the numbers of shared parameters in the two fits. The threshold 5.34 flags 10.5\% of this offset-free $\LCDM$ set (95\% interval 7--16\%). These mocks use the same noise draws as the offset sets. The 5\% calibration in the main text applies to the genuine-shift reference set.
+
+Table~\ref{tab:robust} compares the forecasts and mock rates at the fixed threshold 5.99. It also gives the rates at 5.99 when we keep only mocks that pass the $\dchi>3.84$ test (122 true-$w$ mocks and 119 per offset). Recalibrating the threshold within this subset gives 6.11, which flags 5.7\% of its true-$w$ mocks and 35.3\% of its $z=0.1$ step mocks.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Truth & mean $\QW$ & $\QW>5.99$ & $\QW>5.99$ \\
+ & mocks / pred. & mocks / pred. & $\dchi>3.84$ only \\
+\midrule
+true $w=-0.91$ & -- & 4.5\% / 5\% & 5.7\% \\
+step at $z=0.1$ & 5.1 / 5.0 & 34\% / 32\% & 36.1\% \\
+linear in $z$ & 5.2 / 5.3 & 32.5\% / 35\% & 26.1\% \\
+step at $z=0.4$ & 7.7 / 7.3 & 54\% / 53\% & 42.9\% \\
+drift $\propto z^2$ & 20.3 / 23.7 & 98.5\% / 99\% & 99.2\% \\
+\bottomrule
+\end{tabular}
+\caption{Residual tension in the mocks and in the linear forecast. The last column includes only mocks that already favour $\wCDM$ in the joint fit ($\dchi>3.84$) and gives the percentage of those mocks with $\QW>5.99$.}
+\label{tab:robust}
+\end{table}
+
+\section*{S2. The CLiENT emulator}
+
+Model comparison needs the $\chi^2$ values right, not only the shape of the posterior. We tested the likelihood emulator CLiENT \cite{janken2026} as a faster alternative to the full pipeline; no result in the letter uses it. In one $\wCDM$ run that reached its iteration limit, every posterior mean was within $0.13\sigma$ of the full-likelihood result, where $\sigma$ is the full-likelihood standard deviation for that parameter. The emulator nevertheless overestimated $\chi^2$ by about 2.1 across the sampled region. On the real data with SH0ES, this changed the sign of $\dchi$, from $+1.47$ with the full likelihood to $-0.84$ with the emulator. The offset is not a fixed bias: it changes from one training run to the next. Over 33 runs that passed a check against the true likelihood, it averaged 0.0 with a spread of 0.4 (from $-0.9$ to $+0.9$), so it cannot be calibrated once. One call to the true likelihood at each run's best fit removes the constant part; with a smaller training box for the emulator, $\dchi$ then agrees with the full pipeline to within 0.06 on 20 mocks, with the emulator's minimiser started at the full-likelihood best fit.
+
+\begin{thebibliography}{1}
+\bibitem{janken2026} L.~Janken, S.~Hannestad, T.~Tram, A.~Nygaard, CLiENT: A new tool for emulating cosmological likelihoods using deep neural networks, J.\ Cosmol.\ Astropart.\ Phys.\ 08 (2026) 018, arXiv:2512.17509. https://doi.org/10.1088/1475-7516/2026/08/018.
+\end{thebibliography}
+
+\end{document}

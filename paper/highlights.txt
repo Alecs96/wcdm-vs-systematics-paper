@@ -1,0 +1,5 @@
+Δχ² test, AIC and BIC are cuts on one Δχ²; DIC and Bayes factor follow closely.
+A 0.04 mag supernova step mimics a shift in w for every such tool.
+Tension left after fitting w flags 37.5% of step mocks at a 5% false-positive rate.
+DESI DR2 and Pantheon+ without SH0ES: almost no tension is left once w is free.
+Low residual tension does not prove real w: 62.5% of step mocks also pass.

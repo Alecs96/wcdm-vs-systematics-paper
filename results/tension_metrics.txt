@@ -1,0 +1,19 @@
+# python analysis/tension_metrics.py (2026-11-09)
+
+DESI (BAO + BBN) against each supernova sample, LCDM (shared parameters: Omega_m, + H0 with SH0ES)
+  N = equivalent sigma; boot sd = spread over chain-block resamplings; variants = burn-in 0.5 and kernel width x0.5, x2; a limit (no) means fewer than MIN_TAIL sampled shifts were rarer than zero shift: N_EPS is then only the resolution limit
+                                     nu           Q_DMAP           N_DMAP             Q_DM             N_DM     N_DM boot sd    N_DM burn 0.5            N_EPS     EPS resolved    N_EPS boot sdEPS boot resolved   N_EPS variantsvariants resolvedSN weight near w edges
+Pantheon+ with SH0ES                  2               22              4.3             20.1             4.08            0.074             4.13             3.66       no (limit)           0.0456             2/20        3.66-3.66              0/3                0
+Pantheon+                             1             2.97             1.72             2.54              1.6           0.0708             1.67             1.57              yes            0.084            20/20        1.53-1.60              3/3                0
+Union3                                1             4.61             2.15             4.63             2.15           0.0937             2.18             2.18              yes            0.121            20/20        2.17-2.19              3/3                0
+DES-Y5                                1             8.66             2.94             9.39             3.06           0.0622             3.18             3.08              yes             0.17            20/20        3.08-3.16              3/3                0
+DES-Dovekie                           1             3.62              1.9             3.44             1.85           0.0622             1.83             1.85              yes           0.0819            20/20        1.82-1.87              3/3                0
+
+DESI (BAO + BBN) against each supernova sample, WCDM (shared parameters: Omega_m, + H0 with SH0ES, + w)
+  N = equivalent sigma; boot sd = spread over chain-block resamplings; variants = burn-in 0.5 and kernel width x0.5, x2; a limit (no) means fewer than MIN_TAIL sampled shifts were rarer than zero shift: N_EPS is then only the resolution limit
+                                     nu           Q_DMAP           N_DMAP             Q_DM             N_DM     N_DM boot sd    N_DM burn 0.5            N_EPS     EPS resolved    N_EPS boot sdEPS boot resolved   N_EPS variantsvariants resolvedSN weight near w edges
+Pantheon+ with SH0ES                  3             22.1                4             15.5             3.19           0.0916             3.22             3.66       no (limit)            0.184             6/20        3.66-3.66              0/3                0
+Pantheon+                             2           0.0173           0.0108           0.0422           0.0262           0.0076           0.0363           0.0278              yes           0.0418            20/20        0.00-0.06              3/3                0
+Union3                                2            0.972            0.503            0.661             0.36           0.0453            0.337            0.493              yes            0.051            20/20        0.40-0.49              3/3                0
+DES-Y5                                2            0.527            0.294            0.455            0.258           0.0262            0.281            0.311              yes           0.0464            20/20        0.28-0.36              3/3                0
+DES-Dovekie                           2            0.277            0.163            0.336            0.195           0.0206            0.206            0.131              yes           0.0308            20/20        0.12-0.15              3/3                0

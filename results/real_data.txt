@@ -1,0 +1,17 @@
+
+                           Pantheon+ with SH0ES            Pantheon+               Union3               DES-Y5          DES-Dovekie
+w                              -1.039 / 0.03053    -0.9153 / 0.04006    -0.8726 / 0.05022    -0.8722 / 0.03853    -0.9095 / 0.03735
+H0 (LCDM)                        70.14 / 0.5204        68.7 / 0.6127       68.74 / 0.6162       68.75 / 0.6065       68.74 / 0.6032
+N (all, BAO)                          1671 / 13            1604 / 13              36 / 13            1843 / 13            1834 / 13
+delta chi2                                1.465                4.659                 6.72                10.95                5.834
+delta AIC                               -0.5348                2.659                 4.72                8.946                3.834
+delta BIC, N = all                       -5.956               -2.722                3.136                3.427                -1.68
+delta BIC, N = BAO                         -1.1                2.094                4.155                8.381                3.269
+delta DIC                               -0.5568                2.714                4.958                8.948                 3.97
+ln B (Savage-Dickey)            2.762 / 0.04236       1.096 / 0.0858     -0.1386 / 0.1306      -2.166 / 0.1759      0.5485 / 0.1244
+ln B cut on delta chi2                    7.127                6.584                6.131                6.661                6.723
+BIC cuts (all, BAO)               7.421 / 2.565         7.38 / 2.565        3.584 / 2.565        7.519 / 2.565        7.514 / 2.565
+false-alarm probability                  0.2261               0.0309             0.009535            0.0009379              0.01572
+
+Pantheon+ with SH0ES: 21% of the 200 null mocks reach this delta chi2
+best-fit chi2 (delta chi2, AIC, BIC): multi-start minimiser for Pantheon+, Union3, DES-Y5, DES-Dovekie; Cobaya's minimiser from the chains' best point otherwise. w is the posterior mean.

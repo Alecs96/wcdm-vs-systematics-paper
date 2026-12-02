@@ -1,0 +1,8 @@
+Best-fit w in wCDM, mocks without SH0ES: supernovae alone and joint fit
+set                   n  SN-only median            16-84%  joint median
+LCDM                200           -0.99    [-1.15, -0.84]        -0.997
+real w = -0.91      200           -0.89    [-1.03, -0.78]        -0.906
+step at z = 0.1     200           -0.73    [-0.85, -0.60]        -0.910
+z^2 drift           200           -1.61    [-1.84, -1.40]        -0.905
+linear in z         200           -1.09    [-1.29, -0.90]        -0.907
+step at z = 0.4     200           -1.25    [-1.52, -1.01]        -0.907

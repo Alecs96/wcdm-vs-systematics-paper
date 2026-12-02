@@ -1,0 +1,59 @@
+# CLiENT: emulate the wCDM likelihood (yamls/wcdm.yaml) on DESI DR2 BAO +
+# Pantheon+SH0ES + BBN. Settings validated against direct MCMC
+# in a preliminary test.
+#
+# Run from the CLiENT folder (client/), which is why the path below starts
+# with ../ :
+#     cd client && python client.py ../yamls/client_wcdm.yaml -n wcdm -o ../runs/real/wcdm/client
+
+likelihood:
+  wrapper: cobaya
+  param: ../yamls/wcdm.yaml
+
+data:
+  scalers:
+    parameters: standard
+    targets: standard
+  initial:
+    n_samples: 2000          # initial training set: cheap for BAO+SN
+    strategy: lhs
+    n_std: 100.0             # CLiENT's default. Do not narrow it: a narrow box
+                             # misses degeneracy ridges and gives widths 8-12x
+                             # too small (found in our preliminary tests)
+  iterative:
+    n_candidates: 400
+    strategy: adaptive
+    k_NN: 20
+    temperature: 7.0
+    update_freq: 50
+
+model:
+  n_layers: 4
+  n_neurons: 256
+  activation: alsing
+
+training:
+  n_epochs: 500
+  batch_size: 128
+  loss: msre
+  kappa_sigma: 3
+  learning_rate: 0.001
+  val_split: 0.1
+  patience: 100
+
+sampling:
+  save_chains: true
+  temperature: 7.0           # training chains only; the posterior comes from
+  method: emcee              # sample_posterior.py at T = 1
+  emcee:
+    n_walkers: 32
+    max_steps: 20000
+    burn_in: 500
+    ess_target: 50
+    delta_tau_tol: 0.05
+    chunk_size: 500
+    ac_thin: 10
+
+convergence:
+  r_minus_one_threshold: 0.01   # of the TEMPERED chains between iterations: not
+  max_iterations: 15            # an accuracy check (sample_posterior.py is)

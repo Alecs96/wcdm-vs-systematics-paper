@@ -1,0 +1,39 @@
+# One environment for both pipelines: CLASS + Cobaya and CLASS + CLiENT.
+# Works with Python 3.10-3.12 (the cluster has 3.10, the laptop 3.12).
+#
+# Two kinds of entries:
+#   ==  exact pins, for everything that can change a number in the analysis
+#       (the versions validated before the runs, 2026-09-27);
+#   <   upper bounds only, for plotting and utilities. pip picks the newest
+#       version that fits this Python and numpy 1.26.
+#
+# numpy stays at 1.26: CLiENT's own environment.yaml asks for 2.0.2, but
+# TensorFlow 2.19 accepts numpy >=1.26,<2.2, and 1.26 is the combination already
+# validated against direct MCMC. CLASS is compiled against whatever numpy is
+# installed here, so never upgrade numpy after CLASS has been built.
+#
+# TensorFlow is installed in the same pip command (plain or [and-cuda]), so it
+# is not listed here:  pip install -r requirements.txt "tensorflow==2.19.0"
+
+# numerics
+numpy==1.26.4
+scipy==1.13.1
+cython==3.3.0
+
+# sampling and emulation
+cobaya==3.6.2
+emcee==3.1.6
+getdist==1.7.7
+tensorflow-probability[tf]==0.25.0
+scikit-learn<1.10
+
+# input/output, plotting, utilities
+astropy<7
+h5py<3.15
+matplotlib<3.12
+contourpy<1.4
+ml-dtypes<0.6
+pyyaml
+joblib
+tqdm
+pytest
